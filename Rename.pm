@@ -4,31 +4,33 @@ use 5.008;
 use strict;
 use warnings;
 
-require Exporter;
+our $VERSION = 0.01;
+our $Verbose;
 
-our @ISA = qw(Exporter);
-
-# Items to export into callers namespace by default. Note: do not export
-# names by default without a very good reason. Use EXPORT_OK instead.
-# Do not simply export all your public functions/methods/constants.
-
-# This allows declaration	use File::Rename ':all';
-# If you do not need this, moving things directly into @EXPORT or @EXPORT_OK
-# will save memory.
-our %EXPORT_TAGS = ( 'all' => [ qw(
-	
-) ] );
-
-our @EXPORT_OK = ( @{ $EXPORT_TAGS{'all'} } );
-
-our @EXPORT = qw(
-	
-);
-
-our $VERSION = '0.01';
-
-
-# Preloaded methods go here.
+sub new { 
+    my($class, $code) = @_;
+    unless( UNIVERSAL::isa($code, 'CODE') ) {
+	$code = eval qq{sub { $code } };
+	die $@ if $@;
+    }
+    bless $code, $class;
+} 
+    
+sub rename {
+    my($self, $file) = @_;
+    local $_ = $file;
+    $self->();
+    if( $file eq $_ ) { }	# ignore quietly
+    elsif( -e $_ ) {
+	warn  "$file not renamed: $_ already exists\n";
+    }
+    elsif( CORE::rename($file,$_)) {
+	print "$file renamed as $_\n" if $Verbose;
+    }
+    else {
+	warn "Can't rename $file as $_: $!\n";
+    }
+}
 
 1;
 __END__
