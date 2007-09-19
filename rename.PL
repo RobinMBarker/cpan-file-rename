@@ -13,7 +13,7 @@ __END__
 # Larry(?)'s RCS header:
 #  RCSfile: rename,v   Revision: 4.1   Date: 92/08/07 17:20:30 
 #
-# $RCSfile: rename.PL,v $$Revision: 1.2 $$Date: 2005/04/20 13:27:00 $
+# $RCSfile: rename.PL,v $$Revision$$Date$
 #
 #  Log: rename,v 
 # Revision 1.5  1998/12/18 16:16:31  rmb1
@@ -40,8 +40,8 @@ use Pod::Usage;
 my $options = File::Rename::Options::GetOptions
     or pod2usage;
 
-pod2usage({ -exitval => 0, -verbose => 2 }) if $options->{show_manual};
-pod2usage({ -exitval => 0, -verbose => 1 }) if $options->{show_help};
+pod2usage( -verbose => 2 ) if $options->{show_manual};
+pod2usage( -exitval => 1 ) if $options->{show_help};
 
 @ARGV = map glob, @ARGV if $^O =~ /Win/;
 

@@ -54,7 +54,7 @@ use warnings;
 use base qw(Exporter);
 
 our @EXPORT_OK = qw( rename );
-our $VERSION = '0.01';
+our $VERSION = '0.02';
 
 sub _default(\$);
 
@@ -93,14 +93,18 @@ sub rename (\@$;$) {
     my($argv, $code, $verbose) = @_;
     if( ref $code ) {
 	if( 'HASH' eq ref $code ) {
+	    require Carp;
 	    if(defined $verbose ) {
-		require Carp;
 		Carp::carp <<CARP;
 File::Rename::rename: third argument ($verbose) ignored
 CARP
 	    } 
 	    $verbose = $code;
-	    $code = delete $verbose->{_code};
+	    $code = delete $verbose->{_code}
+	    	or Carp::carp <<CARP;
+File::Rename::rename: no _code in $verbose
+CARP
+
 	}	
     } 
     unless( ref $code ) {
