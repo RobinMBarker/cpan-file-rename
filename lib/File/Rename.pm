@@ -13,23 +13,32 @@ Getopt::Long::Configure qw(posix_default);
 sub GetOptions () {
     Getopt::Long::GetOptions(
 	'-v|verbose'	=> \my $verbose,
-	'-f|force'	=> \my $force,	
-	'-n|nono'	=> \my $nono,	
-	'-e'		=> \my @expression,
+	'-n|nono'	=> \my $nono,
+	'-f|force'	=> \my $force,
+	'-h|?|help'	=> \my $help,
+	'-m|man'	=> \my $man,
+	'-e=s'		=> \my @expression
     ) or return;
 
-    unless( @expression ) {
-	return unless @ARGV;
-	@expression = shift;
-    }
-
-      { code	=> (join ' ', @expression),
-	verbose		=> $verbose,
+    my $options = {
+	verbose 	=> $verbose,
+	no_action	=> $nono,
 	over_write	=> $force,
-	no_action	=> $nono
-      }
-} 
-
+	show_help	=> $help,
+	show_manual	=> $man,
+    };
+    return $options if $help or $man;
+	 
+    if( @expression ) {
+	$options->{_code} = join "\n", @expression;
+    }
+    else { 
+	return unless @ARGV;
+	$options->{_code} = shift @ARGV;
+    } 
+    return $options;
+}
+ 
 sub ProcessOptions (\@) {
     my $argv = shift;
     local @ARGV = @$argv;
@@ -45,25 +54,25 @@ use warnings;
 use base qw(Exporter);
 
 our @EXPORT_OK = qw( rename );
-our $VERSION = '0.02';
+our $VERSION = '0.01';
 
 sub _default(\$);
 
 sub rename_files ($$@) {
     my $code = shift;
     my $options = shift;
-    _default $options;
+    _default $options; 
     for (@_) {
         my $was = $_;
-	&$code;
+	$code->();
     	if( $was eq $_ ){ }		# ignore quietly
-    	elsif( -e $_ and !$options->{over_write}) { 
+    	elsif( -e $_ and not $options->{over_write} ) { 
 		warn  "$was not renamed: $_ already exists\n"; 
 	}
     	elsif( $options->{no_action} ) { 
-		print "rename($was, $_)\n"
+		print "rename($was, $_)\n";
 	}
-    	elsif( CORE::rename($was, $_)) { 
+    	elsif( CORE::rename($was,$_)) { 
 		print "$was renamed as $_\n" if $options->{verbose}; 
 	}
     	else { 	warn  "Can't rename $was $_: $!\n"; }
@@ -72,7 +81,7 @@ sub rename_files ($$@) {
 
 sub rename_list ($$$;$) {
     my($code, $options, $fh, $file) = @_;
-    _default $options;
+    _default $options; 
     print "reading filenames from ",
 	(defined $file ? $file : 'file handle ($fh)'),
 	"\n" if $options->{verbose};
@@ -82,8 +91,38 @@ sub rename_list ($$$;$) {
 
 sub rename (\@$;$) {
     my($argv, $code, $verbose) = @_;
+    if( ref $code ) {
+	if( 'HASH' eq ref $code ) {
+	    if(defined $verbose ) {
+		require Carp;
+		Carp::carp <<CARP;
+File::Rename::rename: third argument ($verbose) ignored
+CARP
+	    } 
+	    $verbose = $code;
+	    $code = delete $verbose->{_code};
+	}	
+    } 
     unless( ref $code ) {
-	$code = eval 'sub { '. $code .' }' or die $@;
+	if( my $eval = eval <<CODE ) 
+sub {
+#line 1
+$code
+#line
+}
+CODE
+	{	
+	    $code = $eval;
+	} 
+	else {
+	    my $error = $@;
+	    $error =~ s/\(eval\s+\d+\)/\(user-supplied code\)/g;
+	    $error =~ s/\s+line\s+1\b//g unless $code =~ /\n/;
+	    $error =~ s/\"[^#"]*\#line\s+1\n/"/;
+	    $error =~ s/\n\#line\n[^#"]*\"/"/;
+	    $error =~ s/\s*\z/\n/;
+	    die $error;
+	}
     }
     if( @$argv ) { rename_files $code, $verbose, @$argv }
     else { rename_list $code, $verbose, \*STDIN, 'STDIN' }
@@ -92,10 +131,10 @@ sub rename (\@$;$) {
 sub _default (\$) {
     my $ref = shift;
     return if ref $$ref;
-    my $verbose = $$ref; 
+    my $verbose = $$ref;
     $$ref = { verbose => $verbose }
 }
- 
+
 1;
 
 __END__
@@ -134,6 +173,40 @@ Flag for printing names of files successfully renamed
 
 =back
 
+=head2 HASH
+
+Either CODE or VERBOSE can be a HASH of options.
+
+If CODE is a HASH, VERBOSE is ignored 
+and CODE is supplied by the B<_code> key.
+
+Other options are 
+
+=over 16
+
+=item B<verbose>
+
+As VERBOSE above, provided by B<-v>.
+
+=item B<no_action>
+
+Print names of files to be renamed, but do not rename
+(i.e. take no action), provided by B<-n>.
+
+=item B<over_write>
+
+Allow files to be over-written by the renaming, provided by B<-f>. 
+
+=item B<show_help>
+
+Print help, provided by B<-h>.
+
+=item B<show_manual> 
+
+Print manual page, provide by B<-m>.
+
+=back
+
 =head2 EXPORT
 
 None by default.
@@ -144,11 +217,18 @@ No environment variables are used.
 
 =head1 SEE ALSO
 
-mv(1), perl(1), rename (1)
+mv(1), perl(1), rename(1)
 
 =head1 AUTHOR
 
 Robin Barker <RMBarker@cpan.org>
+
+=head1 Acknowledgements
+
+Based on code from Larry Wall.
+
+Options B<-e>, B<-f>, B<-n> suggested
+by more recent code written by Aristotle Pagaltzis.
 
 =head1 DIAGNOSTICS
 
@@ -156,7 +236,7 @@ Errors from the code argument are not trapped.
 
 =head1 COPYRIGHT AND LICENSE
 
-Copyright (C) 2004 by Robin Barker
+Copyright (C) 2004, 2005 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
 it under the same terms as Perl itself, either Perl version 5.8.4 or,
