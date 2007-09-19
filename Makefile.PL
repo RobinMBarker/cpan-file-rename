@@ -1,12 +1,20 @@
+# Based on earlier h2xs output and
+# output from Module::Build::Compat version 0.03
 use 5.008;
+use strict;
+use File::Spec;
+my $script = File::Spec->catfile( 'script',
+		    $^O =~ /win/i 
+			? 'file-rename' : 'rename' );
+
 use ExtUtils::MakeMaker;
-# See lib/ExtUtils/MakeMaker.pm for details of how to influence
-# the contents of the Makefile that is written.
 WriteMakefile(
-    'NAME'		=> 'File::Rename',
-    'VERSION_FROM'	=> 'Rename.pm', # finds $VERSION
-    'PREREQ_PM'		=> {}, # e.g., Module::Name => 1.1
-      EXE_FILES		=> [qw(rename)],
-      ABSTRACT_FROM	=> 'Rename.pm', # retrieve abstract from module
-      AUTHOR     	=> 'Robin Barker <rmb1@npl.co.uk>',
+          NAME		=> 'File::Rename',
+          VERSION_FROM	=> 'lib/File/Rename.pm',
+          INSTALLDIRS	=> 'site',
+          PREREQ_PM	=> {},
+          EXE_FILES	=> [ $script ],
+	  PL_FILES	=> { 'rename.PL' => $script },
+	  ABSTRACT_FROM	=> 'lib/File/Rename.pm',	# retrieve abstract from module
+	  AUTHOR     	=> 'Robin Barker <RMBarker@cpan.org>',
 );

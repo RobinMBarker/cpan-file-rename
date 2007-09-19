@@ -6,10 +6,11 @@ my $script = File::Spec->catfile( 'script',
 			? 'file-rename' : 'rename' );
 
 Module::Build -> new (
+	license		=> 'perl',	
 	script_files	=> [ $script ],
 	module_name	=> 'File::Rename',
 	PL_files	=> { 'rename.PL' => $script },
-	create_makefile_pl => 'traditional'
+	#   create_makefile_pl	=> 'traditional'
 	
 ) -> create_build_script;
 	 

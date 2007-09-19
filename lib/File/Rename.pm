@@ -1,91 +1,113 @@
 package File::Rename;
 
-use 5.008;
+use 5.006;
+use 5.8.0;
 use strict;
 use warnings;
+use base qw(Exporter);
 
-our $VERSION = 0.01;
-our $Verbose;
+our @EXPORT_OK = qw( rename );
+our $VERSION = '0.01';
 
-sub new { 
-    my($class, $code) = @_;
-    unless( UNIVERSAL::isa($code, 'CODE') ) {
-	$code = eval qq{sub { $code } };
-	die $@ if $@;
-    }
-    bless $code, $class;
-} 
-    
-sub rename {
-    my($self, $file) = @_;
-    local $_ = $file;
-    $self->();
-    if( $file eq $_ ) { }	# ignore quietly
-    elsif( -e $_ ) {
-	warn  "$file not renamed: $_ already exists\n";
-    }
-    elsif( CORE::rename($file,$_)) {
-	print "$file renamed as $_\n" if $Verbose;
-    }
-    else {
-	warn "Can't rename $file as $_: $!\n";
+sub rename_files ($$@) {
+    my $code = shift;
+    my $verbose = shift;
+    for (@_) {
+        my $was = $_;
+	&$code;
+    	if( $was eq $_ ){ }		# ignore quietly
+    	elsif( -e $_ )	{ 
+		warn  "$was not renamed: $_ already exists\n"; 
+	}
+    	elsif( CORE::rename($was,$_)) { 
+		print "$was renamed as $_\n" if $verbose; 
+	}
+    	else { 	warn  "Can't rename $was $_: $!\n"; }
     }
 }
 
+sub rename_list ($$$;$) {
+    my($code, $verbose, $fh, $file) = @_;
+    print "reading filenames from ",
+	(defined $file ? $file : 'file handle ($fh)'),
+	"\n" if $verbose;
+    chop(my @file = <$fh>); 
+    rename_files $code, $verbose,  @file;
+}
+
+sub rename (\@$;$) {
+    my($argv, $code, $verbose) = @_;
+    unless( ref $code ) {
+	$code = eval 'sub { '. $code .' }' or die $@;
+    }
+    if( @$argv ) { rename_files $code, $verbose, @$argv }
+    else { rename_list $code, $verbose, \*STDIN, 'STDIN' }
+}
+
 1;
+
 __END__
-# Below is stub documentation for your module. You'd better edit it!
 
 =head1 NAME
 
-File::Rename - Perl extension for blah blah blah
+File::Rename - Perl extension for renaming multiple files
 
 =head1 SYNOPSIS
 
+  use File::Rename qw(rename);		# hide CORE::rename
+  rename @ARGV, sub { s/\.pl\z/.pm/ }, 1;
+
   use File::Rename;
-  blah blah blah
-
-=head1 ABSTRACT
-
-  This should be the abstract for File::Rename.
-  The abstract is used when making PPD (Perl Package Description) files.
-  If you don't want an ABSTRACT you should also edit Makefile.PL to
-  remove the ABSTRACT_FROM option.
+  File::Rename::rename @ARGV, '$_ = lc';
 
 =head1 DESCRIPTION
 
-Stub documentation for File::Rename, created by h2xs. It looks like the
-author of the extension was negligent enough to leave the stub
-unedited.
+File::Rename::rename FILES, CODE, [VERBOSE] 
 
-Blah blah blah.
+=head2 OPTIONS
+
+=over 8
+
+=item FILES
+
+(Reference to) list of files to be renamed
+
+=item CODE
+
+Subroutine to change file names, or code as string
+
+=item VERBOSE
+
+Flag for printing names of files successfully renamed
+
+=back
 
 =head2 EXPORT
 
 None by default.
 
+=head1 ENVIRONMENT
 
+No environment variables are used.
 
 =head1 SEE ALSO
 
-Mention other useful documentation such as the documentation of
-related modules or operating system documentation (such as man pages
-in UNIX), or any relevant external documentation such as RFCs or
-standards.
-
-If you have a mailing list set up for your module, mention it here.
-
-If you have a web site set up for your module, mention it here.
+mv(1), perl(1), rename (1)
 
 =head1 AUTHOR
 
-Robin Barker, E<lt>rmb1@npl.co.ukE<gt>
+Robin Barker <RMBarker@cpan.org>
+
+=head1 DIAGNOSTICS
+
+Errors from the code argument are not trapped.
 
 =head1 COPYRIGHT AND LICENSE
 
-Copyright 2003 by Robin Barker
+Copyright (C) 2004 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
-it under the same terms as Perl itself. 
+it under the same terms as Perl itself, either Perl version 5.8.4 or,
+at your option, any later version of Perl 5 you may have available.
 
 =cut
