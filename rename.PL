@@ -10,10 +10,11 @@ print OUT "#!perl -w\n";
 print OUT while <DATA>;
 exit;
 __END__
-# Larry(?)'s RCS header:
+# $Revision$$Date$
+# Robin's RCS header:
+# RCSfile: rename.PL,v Revision: 1.3   Date: 2006/05/25 09:20:32 
+# Larry's RCS header:
 #  RCSfile: rename,v   Revision: 4.1   Date: 92/08/07 17:20:30 
-#
-# $RCSfile: rename.PL,v $$Revision$$Date$
 #
 #  Log: rename,v 
 # Revision 1.5  1998/12/18 16:16:31  rmb1
