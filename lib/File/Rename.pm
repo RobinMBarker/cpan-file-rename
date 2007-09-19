@@ -2,37 +2,82 @@ package File::Rename;
 
 use 5.006;
 use 5.8.0;
+
+package File::Rename::Options;
+
+use strict;
+use warnings;
+use Getopt::Long ();
+Getopt::Long::Configure qw(posix_default);
+
+sub GetOptions () {
+    Getopt::Long::GetOptions(
+	'-v|verbose'	=> \my $verbose,
+	'-f|force'	=> \my $force,	
+	'-n|nono'	=> \my $nono,	
+	'-e'		=> \my @expression,
+    ) or return;
+
+    unless( @expression ) {
+	return unless @ARGV;
+	@expression = shift;
+    }
+
+      { code	=> (join ' ', @expression),
+	verbose		=> $verbose,
+	over_write	=> $force,
+	no_action	=> $nono
+      }
+} 
+
+sub ProcessOptions (\@) {
+    my $argv = shift;
+    local @ARGV = @$argv;
+    my $options = GetOptions;
+    @$argv = @ARGV;
+    return $options;
+}
+
+package File::Rename;
+
 use strict;
 use warnings;
 use base qw(Exporter);
 
 our @EXPORT_OK = qw( rename );
-our $VERSION = '0.01';
+our $VERSION = '0.02';
+
+sub _default(\$);
 
 sub rename_files ($$@) {
     my $code = shift;
-    my $verbose = shift;
+    my $options = shift;
+    _default $options;
     for (@_) {
         my $was = $_;
 	&$code;
     	if( $was eq $_ ){ }		# ignore quietly
-    	elsif( -e $_ )	{ 
+    	elsif( -e $_ and !$options->{over_write}) { 
 		warn  "$was not renamed: $_ already exists\n"; 
 	}
-    	elsif( CORE::rename($was,$_)) { 
-		print "$was renamed as $_\n" if $verbose; 
+    	elsif( $options->{no_action} ) { 
+		print "rename($was, $_)\n"
+	}
+    	elsif( CORE::rename($was, $_)) { 
+		print "$was renamed as $_\n" if $options->{verbose}; 
 	}
     	else { 	warn  "Can't rename $was $_: $!\n"; }
     }
 }
 
 sub rename_list ($$$;$) {
-    my($code, $verbose, $fh, $file) = @_;
+    my($code, $options, $fh, $file) = @_;
+    _default $options;
     print "reading filenames from ",
 	(defined $file ? $file : 'file handle ($fh)'),
-	"\n" if $verbose;
+	"\n" if $options->{verbose};
     chop(my @file = <$fh>); 
-    rename_files $code, $verbose,  @file;
+    rename_files $code, $options,  @file;
 }
 
 sub rename (\@$;$) {
@@ -44,6 +89,13 @@ sub rename (\@$;$) {
     else { rename_list $code, $verbose, \*STDIN, 'STDIN' }
 }
 
+sub _default (\$) {
+    my $ref = shift;
+    return if ref $$ref;
+    my $verbose = $$ref; 
+    $$ref = { verbose => $verbose }
+}
+ 
 1;
 
 __END__
@@ -111,3 +163,4 @@ it under the same terms as Perl itself, either Perl version 5.8.4 or,
 at your option, any later version of Perl 5 you may have available.
 
 =cut
+
