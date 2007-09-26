@@ -1,7 +1,6 @@
 package File::Rename;
 
 use 5.006;
-no warnings qw(portable);
 use 5.8.0;
 
 package File::Rename::Options;
