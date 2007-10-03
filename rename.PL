@@ -4,7 +4,7 @@ use File::Path qw(mkpath);
 
 my $file = shift;
 unless( -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
-open OUT, '>', $file or die "$0 can't open $file: $!\n";
+open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 
 print OUT "#!perl -w\n";
 print OUT while <DATA>;
