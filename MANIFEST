@@ -11,3 +11,4 @@ t/pod-coverage.t
 lib/File/Rename.pm
 rename.PL
 META.yml		Module meta-data (added by MakeMaker)
+examples/rename.pl

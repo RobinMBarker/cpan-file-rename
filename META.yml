@@ -1,6 +1,6 @@
 ---
 name: File-Rename
-version: 0.05
+version: 0.051
 author:
   - 'Robin Barker <RMBarker@cpan.org>'
 abstract: Perl extension for renaming multiple files
@@ -9,6 +9,7 @@ resources:
   license: http://dev.perl.org/licenses/
 requires:
   Getopt::Long: 0
+  perl: 5
 build_requires:
   File::Temp: 0
   Test::More: 0
@@ -20,7 +21,7 @@ recommends:
 provides:
   File::Rename:
     file: lib/File/Rename.pm
-    version: 0.05
+    version: 0.051
   File::Rename::Options:
     file: lib/File/Rename.pm
 generated_by: Module::Build version 0.280801
