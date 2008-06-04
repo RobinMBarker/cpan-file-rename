@@ -5,7 +5,7 @@
 
 # change 'tests => 1' to 'tests => last_test_to_print';
 
-use Test::More tests => 3;
+use Test::More tests => 4;
 
 BEGIN { use_ok('File::Rename') };
 
@@ -87,11 +87,19 @@ sub diag_rename {
 
 my $s = sub { s/foo/bar/ };
 
-open my $fh, '<', $file or die "Can't open $file: $!\n";
-*{$fh} = \"XYZZY";
- 
-test_rename($s, $fh, 1, undef, "Reading filenames from XYZZY" );
+{
+  open my $fh, '<', $file or die "Can't open $file: $!\n";
+  test_rename($s, $fh, 1, undef, "Reading filenames from file handle" );
+}
 ok( $found, "rename_list");
+diag_rename;
+
+{ 
+  open my $fh, '<', $file or die "Can't open $file: $!\n";
+  *{$fh} = \"XYZZY";
+  test_rename($s, $fh, 1, undef, "Reading filenames from XYZZY" );
+}
+ok( $found, "rename_list - using *FH{SCALAR}");
 diag_rename;
 
 END { 	chdir File::Spec->rootdir; rmtree $dir; 

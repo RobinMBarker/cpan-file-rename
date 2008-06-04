@@ -83,7 +83,7 @@ sub rename_list ($$$;$) {
 	( defined $file ?		$file 
 	: defined *{$fh}{SCALAR} and
 	  defined ${*{$fh}{SCALAR}} ?	${*{$fh}{SCALAR}}
-	:	 			'file handle ($fh)'
+	:	 			"file handle ($fh)"
 	),
 	"\n" if $options->{verbose};
     chop(my @file = <$fh>); 
