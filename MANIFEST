@@ -11,5 +11,6 @@ t/pod.t
 t/pod-coverage.t
 lib/File/Rename.pm
 rename.PL
-META.yml		Module meta-data (added by MakeMaker)
 examples/rename.pl
+META.json		Module meta-data (added by Module::Build)
+META.yml		Module meta-data (added by MakeMaker)
