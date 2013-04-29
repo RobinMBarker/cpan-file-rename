@@ -1,15 +1,14 @@
 use strict;
-use warnings;
 use File::Basename qw(dirname);
 use File::Path qw(mkpath);
 
 my $file = shift;
-if( not -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
-open my $out, q{>}, $file or die qq{$0 can't open $file: $!\n};
+unless( -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
+open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 
-print {$out} qq{#!perl -w\n};
-while( <DATA> ) { print {$out} $_; }
-close $out or die $!;
+print OUT "#!perl -w\n";
+print OUT while <DATA>;
+close OUT or die $!;
 exit;
 __END__
 # $Revision$$Date$
@@ -17,8 +16,6 @@ __END__
 # RCSfile: rename.PL,v Revision: 1.3   Date: 2006/05/25 09:20:32 
 # Larry's RCS header:
 #  RCSfile: rename,v   Revision: 4.1   Date: 92/08/07 17:20:30 
-#
-# $Id$
 #
 #  Log: rename,v 
 # Revision 1.5  1998/12/18 16:16:31  rmb1
@@ -39,8 +36,6 @@ __END__
 #
 
 use strict;
-use warnings;
-
 use File::Rename ();
 use Pod::Usage;
 
