@@ -1,0 +1,7 @@
+^RCS/
+/RCS/
+\.SKIP$
+\.tar\.gz$
+^\.svn/
+/\.svn/
+~$
