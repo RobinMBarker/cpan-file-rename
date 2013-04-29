@@ -74,7 +74,7 @@ S<[ B<-h>|B<-m>|B<-V> ]>
 S<[ B<-v> ]>
 S<[ B<-n> ]>
 S<[ B<-f> ]>
-S<[ B<-e> I<perlexpr>]*|I<perlexpr>>
+S<[ B<-e>|B<-E> I<perlexpr>]*|I<perlexpr>>
 S<[ I<files> ]>
 
 =head1 DESCRIPTION
@@ -134,6 +134,27 @@ Expression: code to act on files name.
 May be repeated to build up code (like C<perl -e>).
 If no B<-e>, the first argument is used as code.
 
+=item B<-E>
+
+Statement: code to act on files name, as B<-e> but terminated by ';'.
+
+=back
+
+=head1 ENVIRONMENT
+
+No environment variables are used.
+
+=head1 AUTHOR
+
+Larry Wall
+
+=head1 SEE ALSO
+
+mv(1), perl(1)
+
+=head1 DIAGNOSTICS
+
+If you give an invalid Perl expression you'll get a syntax error.
 =back
 
 =head1 ENVIRONMENT

@@ -1,5 +1,7 @@
 Revision history for Perl extension File::Rename.
 
+0.20
+
 0.10	Robin Barker 2013-04-29
 	Merged "0.09 (beta for 0.10)" from 2006-06-26
 	Added option -V (version). 
