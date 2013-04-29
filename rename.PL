@@ -1,13 +1,15 @@
 use strict;
+use warnings;
 use File::Basename qw(dirname);
 use File::Path qw(mkpath);
 
 my $file = shift;
-unless( -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
-open OUT, '>'. $file or die "$0 can't open $file: $!\n";
+if( not -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
+open my $out, q{>}, $file or die qq{$0 can't open $file: $!\n};
 
-print OUT "#!perl -w\n";
-print OUT while <DATA>;
+print {$out} qq{#!perl -w\n};
+while( <DATA> ) { print {$out} $_; }
+close $out or die $!;
 exit;
 __END__
 # $Revision$$Date$
@@ -15,6 +17,8 @@ __END__
 # RCSfile: rename.PL,v Revision: 1.3   Date: 2006/05/25 09:20:32 
 # Larry's RCS header:
 #  RCSfile: rename,v   Revision: 4.1   Date: 92/08/07 17:20:30 
+#
+# $Id$
 #
 #  Log: rename,v 
 # Revision 1.5  1998/12/18 16:16:31  rmb1
@@ -35,18 +39,32 @@ __END__
 #
 
 use strict;
+use warnings;
+
 use File::Rename ();
 use Pod::Usage;
 
-my $options = File::Rename::Options::GetOptions
-    or pod2usage;
+main() unless caller;
 
-pod2usage( -verbose => 2 ) if $options->{show_manual};
-pod2usage( -exitval => 1 ) if $options->{show_help};
+sub main {
+    my $options = File::Rename::Options::GetOptions
+        or pod2usage;
 
-@ARGV = map glob, @ARGV if $^O =~ /Win/;
+    if( $options->{show_version} ) {
+        print $0 .' using File::Rename version '.
+	            $File::Rename::VERSION ."\n\n";
+        exit 0;
+    }
 
-File::Rename::rename @ARGV, $options;
+    pod2usage( -verbose => 2 ) if $options->{show_manual};
+    pod2usage( -exitval => 1 ) if $options->{show_help};
+
+    @ARGV = map {glob} @ARGV if $^O =~ m{Win}msx;
+
+    File::Rename::rename(\@ARGV, $options);
+}
+
+1;
 
 __END__
 
@@ -57,7 +75,7 @@ rename - renames multiple files
 =head1 SYNOPSIS
 
 B<rename>
-S<[ B<-h>|B<-m> ]>
+S<[ B<-h>|B<-m>|B<-V> ]>
 S<[ B<-v> ]>
 S<[ B<-n> ]>
 S<[ B<-f> ]>
@@ -109,6 +127,10 @@ Help: print SYNOPSIS and OPTIONS.
 =item B<-m>, B<-man>
 
 Manual: print manual page.
+
+=item B<-V>, B<-version>
+
+Version: show version number.
 
 =item B<-e>
 

@@ -33,7 +33,7 @@ create qw(bing.txt bong.txt);
 
 # test 2
 
-File::Rename::rename( @{[ glob File::Spec->catfile($dir,'b*') ]}, 's/i/a/' );
+File::Rename::rename( [ glob File::Spec->catfile($dir,'b*') ], 's/i/a/' );
 opendir DIR, $dir or die $!;
 is_deeply( [ sort grep !/^\./, readdir DIR ], 
 		[qw(bang.txt bong.txt)], 'rename - files' );
@@ -48,7 +48,7 @@ die unless defined $pid;
 
 unless( $pid ) {	# CHILD
     close WRITE;
-    File::Rename::rename( @{[]}, 'substr $_, -7, 2, "u"' );
+    File::Rename::rename( [], 'substr $_, -7, 2, "u"' );
     # diag "Child: $$";
 # Test::Builder 0.15 does _ending in children
     Test::Builder->new->no_ending(1) unless
