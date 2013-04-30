@@ -157,23 +157,6 @@ mv(1), perl(1)
 =head1 DIAGNOSTICS
 
 If you give an invalid Perl expression you'll get a syntax error.
-=back
-
-=head1 ENVIRONMENT
-
-No environment variables are used.
-
-=head1 AUTHOR
-
-Larry Wall
-
-=head1 SEE ALSO
-
-mv(1), perl(1)
-
-=head1 DIAGNOSTICS
-
-If you give an invalid Perl expression you'll get a syntax error.
 
 =head1 BUGS
 
