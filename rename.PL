@@ -45,12 +45,7 @@ sub main {
     my $options = File::Rename::Options::GetOptions
         or pod2usage;
 
-    if( $options->{show_version} ) {
-        print $0 .' using File::Rename version '.
-	            $File::Rename::VERSION ."\n\n";
-        exit 0;
-    }
-
+    mod_version() if $options->{show_version};
     pod2usage( -verbose => 2 ) if $options->{show_manual};
     pod2usage( -exitval => 1 ) if $options->{show_help};
 
@@ -58,6 +53,13 @@ sub main {
 
     File::Rename::rename(\@ARGV, $options);
 }
+
+sub mod_version {
+    print __FILE__ .
+	' using File::Rename version '.
+        $File::Rename::VERSION ."\n\n";
+    exit 0
+}   
 
 1;
 

@@ -47,4 +47,4 @@ is_deeply( [ sort grep !/^\./, readdir DIR ],
 		[qw(banj.txt bonj.txt)], 'rename - files' );
 closedir DIR or die $!; 
 
-
+File::Path::rmtree $dir;
