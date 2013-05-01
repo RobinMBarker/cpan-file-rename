@@ -13,7 +13,6 @@ my $script = ($^O =~ m{Win} ? 'file-rename' : 'rename');
 my $require_ok =  eval { require($script) };
 ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
-diag "required ".$INC{$script};
 
 #########################
 

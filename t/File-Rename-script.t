@@ -6,14 +6,14 @@
 
 # change 'tests => 1' to 'tests => last_test_to_print';
 
-use Test::More tests => 3;
+use Test::More tests => 4;
 BEGIN { push @INC, qw(blib/script) if -d 'blib' };
 
 my $script = ($^O =~ m{Win} ? 'file-rename' : 'rename');
 my $require_ok =  eval { require($script) };
 ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
-diag "required ".$INC{$script};
+like( $INC{$script}, qr{/ $script \z}msx, "required $script in \%INC");
 
 #########################
 
