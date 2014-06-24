@@ -15,3 +15,5 @@ t/pod-coverage.t
 lib/File/Rename.pm
 rename.PL
 examples/rename.pl
+META.yml
+META.json
