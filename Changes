@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+0.30	Robin Barker 2014-07
+	(tidied configure_requires)
+
 0.20	Robin Barker 2013-04-30
 	Added option -E (statement): alternative to -e
 
