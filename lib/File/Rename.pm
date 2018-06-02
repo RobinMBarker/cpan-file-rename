@@ -16,6 +16,7 @@ sub GetOptions {
     my @expression;
     Getopt::Long::GetOptions(
 	'-v|verbose'	=> \my $verbose,
+	'-0|null'	=> \my $null,
 	'-n|nono'	=> \my $nono,
 	'-f|force'	=> \my $force,
 	'-h|?|help'	=> \my $help,
@@ -32,6 +33,7 @@ sub GetOptions {
 
     my $options = {
 	verbose 	=> $verbose,
+	input_null	=> $null,
 	no_action	=> $nono,
 	over_write	=> $force,
 	show_help	=> $help,
@@ -89,7 +91,11 @@ sub rename_list {
 	:	 			"file handle ($fh)"
 	),
 	"\n" if $options->{verbose};
-    chop(my @file = <$fh>); 
+    my @file;
+    {
+	local $/ = \0 if $options->{input_null};
+	chop(@file = <$fh>);
+    }	
     rename_files $code, $options,  @file;
 }
 
@@ -222,6 +228,10 @@ Other options are
 =item B<verbose>
 
 As VERBOSE above, provided by B<-v>.
+
+=item B<input_null>
+
+Input separator \0 when reading file names from stdin.
 
 =item B<no_action>
 

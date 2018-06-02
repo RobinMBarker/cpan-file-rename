@@ -109,6 +109,10 @@ To translate uppercase names to lower, you'd use
 
 Verbose: print names of files successfully renamed.
 
+=item B<-0>, B<-null>
+
+Use \0 as record separator when reading from STDIN.
+
 =item B<-n>, B<-nono>
 
 No action: print names of files to be renamed, but don't rename.
