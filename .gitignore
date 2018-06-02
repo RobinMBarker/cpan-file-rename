@@ -1,2 +1,7 @@
-Makefile
 *~
+blib/
+Makefile
+MYMETA.*
+script/
+pm_to_blib
+File-Rename-*/
