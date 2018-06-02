@@ -70,7 +70,12 @@ sub rename_files {
 	$code->();
     	if( $was eq $_ ){ }		# ignore quietly
     	elsif( -e $_ and not $options->{over_write} ) { 
+	    if (/\s/ or $was =~ /\s/ ) {
+		warn  "'$was' not renamed: '$_' already exists\n"; 
+	    }
+	    else {
 		warn  "$was not renamed: $_ already exists\n"; 
+	    }
 	}
     	elsif( $options->{no_action} ) { 
 		print "rename($was, $_)\n";
@@ -94,7 +99,7 @@ sub rename_list {
 	"\n" if $options->{verbose};
     my @file;
     {
-	local $/ = \0 if $options->{input_null};
+	local $/ = "\0" if $options->{input_null};
 	chop(@file = <$fh>);
     }	
     rename_files $code, $options,  @file;
