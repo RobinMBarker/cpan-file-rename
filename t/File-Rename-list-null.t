@@ -5,7 +5,7 @@
 
 # change 'tests => 1' to 'tests => last_test_to_print';
 
-use Test::More tests => 3;
+use Test::More tests => 4;
 
 BEGIN { use_ok('File::Rename') };
 
@@ -20,15 +20,24 @@ use File::Temp;
 my $dir = File::Temp::tempdir;
 chdir $dir or die;
 
+my @files = ('file.txt', 'bad file', "new\nline");
+my @target = grep { create_file($_) } @files;
+die unless @target;
+
 my $file = 'list.txt';
-create_file($file);
+create_file($file, map qq($_\0), @target) or die;
 
 sub create_file {
-    my($file) = @_;
+    my $file = shift;
     local *FILE; 
-    open  FILE, '>'. $file or die "Can't create $file: $!\n";
-    # print FILE "This is $file\n" or die $!;
-    close FILE or die $!;
+    if (open  FILE, '>', $file) {
+    	print FILE @_;
+    	close FILE or die $!;
+	return 1;
+    }
+    $file =~ s/\n/\\n/;
+    diag "Can't create file \"$file\": $!\n";
+    return;
 } 
 
 my $warn;
@@ -85,14 +94,21 @@ sub diag_rename {
     if( $print ) { $print =~ s/^/PRINT: /mg; diag $print; }
 }
 
-my $s = sub { s/foo/bar/ };
+my $s = sub { s/\W// };
 
 {
   open my $fh, '<', $file or die "Can't open $file: $!\n";
-  test_rename($s, $fh, 1, undef, "Reading filenames from file handle" );
+  test_rename($s, $fh, {verbose=>1, input_null=>1}, 0,
+	  	"Reading filenames from file handle" );
 }
 ok( $found, "rename_list");
 diag_rename;
+
+opendir DIR, '.' or die $!;
+is_deeply( [ sort grep !/^\./, readdir DIR ], 
+	[sort(q(log), $file, map {s/\W//r} @target)],
+	'rename - list - null' );
+closedir DIR or die $!; 
 
 END { 	chdir File::Spec->rootdir; rmtree $dir; 
 	ok( !-d $dir, "test dir removed");  
