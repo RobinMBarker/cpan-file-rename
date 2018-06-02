@@ -95,7 +95,7 @@ via standard input.
 For example, to rename all files matching C<*.bak> to strip the extension,
 you might say
 
-	rename 's/\e.bak$//' *.bak
+	rename 's/\.bak$//' *.bak
 
 To translate uppercase names to lower, you'd use
 
