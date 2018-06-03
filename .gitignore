@@ -1,7 +1,12 @@
 *~
 blib/
+Build
+Build.bat
 Makefile
+Makefile.old
+META.*
 MYMETA.*
 script/
 pm_to_blib
-File-Rename-*/
+File-Rename-*
+_build/
