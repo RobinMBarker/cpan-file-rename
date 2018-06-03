@@ -74,6 +74,7 @@ rename - renames multiple files
 B<rename>
 S<[ B<-h>|B<-m>|B<-V> ]>
 S<[ B<-v> ]>
+S<[ B<-0> ]>
 S<[ B<-n> ]>
 S<[ B<-f> ]>
 S<[ B<-e>|B<-E> I<perlexpr>]*|I<perlexpr>>
