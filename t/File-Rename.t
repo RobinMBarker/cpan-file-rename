@@ -17,29 +17,14 @@ use File::Spec;
 use File::Path ();
 # use File::Temp qw(tempdir);
 
+unshift @INC, 't' if -d 't';
+require 'testlib.pl';
+
 my $dir = "temp$$";
 File::Path::rmtree $dir if -d $dir;
 File::Path::mkpath $dir; 
 
-sub create {
-    for (@_) { 
-	local *FILE;
-        open  FILE, '>'. File::Spec->catfile($dir, $_) or die $!; 
-	print FILE "This is $_\n";
-        close FILE or die $!;
-    } 
-}
-
-create qw(bing.txt bong.txt);
-
-sub listdir {
-    my $d = shift;
-    local *DIR;
-    unless (opendir DIR, $d) { diag "Can't opendir $d: $!"; return }
-    my @read = readdir DIR;
-    closedir DIR or die $!;
-    return (grep {!/^\./} @read);
-}
+create($dir, qw(bing.txt bong.txt));
 
 # test 2
 
