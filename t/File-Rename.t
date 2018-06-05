@@ -13,16 +13,10 @@ BEGIN { use_ok('File::Rename') };
 # Insert your test code below, the Test::More module is use()ed here so read
 # its man page ( perldoc Test::More ) for help writing this test script.
 
-use File::Spec;
-use File::Path ();
-# use File::Temp qw(tempdir);
-
 unshift @INC, 't' if -d 't';
 require 'testlib.pl';
 
-my $dir = "temp$$";
-File::Path::rmtree $dir if -d $dir;
-File::Path::mkpath $dir; 
+my $dir = tempdir();
 
 create($dir, qw(bing.txt bong.txt));
 

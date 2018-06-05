@@ -1,5 +1,15 @@
 use strict;
 
+use File::Spec;
+use File::Path ();
+
+sub tempdir {
+    my $d = 'temp' . $$;
+    File::Path::rmtree $d if -d $d;
+    File::Path::mkpath $d;
+    return $d;
+}
+
 sub create {
     my $d = shift;
     for (@_) { 
