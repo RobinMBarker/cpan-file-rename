@@ -104,9 +104,10 @@ my $s = sub { s/\W// };
 ok( $found, "rename_list");
 diag_rename;
 
+s/\W// for @target;
 opendir DIR, '.' or die $!;
 is_deeply( [ sort grep !/^\./, readdir DIR ], 
-	[sort(q(log), $file, map {s/\W//r} @target)],
+	[sort(q(log), $file, @target)],
 	'rename - list - null' );
 closedir DIR or die $!; 
 

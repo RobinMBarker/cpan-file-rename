@@ -1,5 +1,9 @@
 Revision history for Perl extension File::Rename.
 
+0.31	Robin Barker 2018-06-05
+	Removed use of s///r in tests
+	Rewrote some tests - more robust - use of tempdir
+
 0.30	Robin Barker 2018-06-02
 	(tidied configure_requires)
 	removed typo from rename POD
