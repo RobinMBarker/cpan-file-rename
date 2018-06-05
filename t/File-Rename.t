@@ -15,29 +15,37 @@ BEGIN { use_ok('File::Rename') };
 
 use File::Spec;
 use File::Path ();
+# use File::Temp qw(tempdir);
 
-my $dir = 'temp';
+my $dir = "temp$$";
 File::Path::rmtree $dir if -d $dir;
 File::Path::mkpath $dir; 
 
-sub create (@) {
+sub create {
     for (@_) { 
 	local *FILE;
         open  FILE, '>'. File::Spec->catfile($dir, $_) or die $!; 
-	print FILE "This is @_\n";
+	print FILE "This is $_\n";
         close FILE or die $!;
     } 
 }
 
 create qw(bing.txt bong.txt);
 
+sub listdir {
+    my $d = shift;
+    local *DIR;
+    unless (opendir DIR, $d) { diag "Can't opendir $d: $!"; return }
+    my @read = readdir DIR;
+    closedir DIR or die $!;
+    return (grep {!/^\./} @read);
+}
+
 # test 2
 
 File::Rename::rename( [ glob File::Spec->catfile($dir,'b*') ], 's/i/a/' );
-opendir DIR, $dir or die $!;
-is_deeply( [ sort grep !/^\./, readdir DIR ], 
+is_deeply( [ sort (listdir($dir)) ], 
 		[qw(bang.txt bong.txt)], 'rename - files' );
-closedir DIR or die $!; 
 
 # test 3
 
@@ -64,10 +72,8 @@ close WRITE or die $!;
 wait;
 
 # diag "Waited: $pid";
-opendir DIR, $dir or die $!;
-is_deeply( [ sort grep !/^\./, readdir DIR ], 
+is_deeply( [ sort(listdir($dir)) ],
 		[qw(bang.txt bug.txt)], 'rename - list' );
-closedir DIR or die $!; 
 
 File::Path::rmtree $dir; 
 
