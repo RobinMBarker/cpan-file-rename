@@ -21,5 +21,4 @@ WriteMakefile(
 	  ABSTRACT_FROM	=> 'lib/File/Rename.pm',
 					# retrieve abstract from module
 	  AUTHOR     	=> 'Robin Barker <RMBarker@cpan.org>',
-	  # META_MERGE	=> { no_index => { package => [qw(File::Rename::Options)] } },
 );
