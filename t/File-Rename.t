@@ -18,7 +18,7 @@ require 'testlib.pl';
 
 my $dir = tempdir();
 
-create($dir, qw(bing.txt bong.txt));
+create(qw(bing.txt bong.txt));
 
 # test 2
 

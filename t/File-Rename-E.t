@@ -24,9 +24,7 @@ require 'testlib.pl';
 
 my $dir = tempdir();
 
-create($dir, qw(bing.txt bong.txt));
-
-sub main_argv { local @ARGV = @_; main () } 
+create(qw(bing.txt bong.txt));
 
 # test 2
 
