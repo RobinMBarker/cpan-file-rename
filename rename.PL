@@ -36,14 +36,14 @@ __END__
 #
 
 use strict;
-use File::Rename ();
-use File::Rename::Options ();
+require File::Rename;
+require File::Rename::Options;
 use Pod::Usage;
 
 main() unless caller;
 
 sub main {
-    my $options = File::Rename::Options::GetOptions
+    my $options = File::Rename::Options::GetOptions()
         or pod2usage;
 
     mod_version() if $options->{show_version};
