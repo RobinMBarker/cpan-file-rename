@@ -3,63 +3,11 @@ package File::Rename;
 use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
-package File::Rename::Options;
-
-use Getopt::Long ();
-
-eval{ Getopt::Long::Configure qw(
-	posix_default
-	no_ignore_case
-	no_require_order
-); 1 } or warn $@;
-
-sub GetOptions {
-    my @expression;
-    Getopt::Long::GetOptions(
-	'-v|verbose'	=> \my $verbose,
-	'-0|null'	=> \my $null,
-	'-n|nono'	=> \my $nono,
-	'-f|force'	=> \my $force,
-	'-h|?|help'	=> \my $help,
-	'-m|man'	=> \my $man,
-	'-V|version'	=> \my $version,
-	'-e=s'		=> \@expression,
-	'-E=s'		=>
-	    sub {
-		my(undef, $e) = @_;
-		$e .= ';'; 
-		push @expression, $e; 
-	    },
-    ) or return;
-
-    my $options = {
-	verbose 	=> $verbose,
-	input_null	=> $null,
-	no_action	=> $nono,
-	over_write	=> $force,
-	show_help	=> $help,
-	show_manual	=> $man,
-	show_version	=> $version,
-    };
-    return $options if $help or $man or $version;
-	 
-    if( @expression ) {
-	$options->{_code} = join "\n", @expression;
-    }
-    else { 
-	return unless @ARGV;
-	$options->{_code} = shift @ARGV;
-    } 
-    return $options;
-}
- 
-package File::Rename;
-
 use base qw(Exporter);
 use vars qw(@EXPORT_OK $VERSION);
 
 @EXPORT_OK = qw( rename );
-$VERSION = '0.32';
+$VERSION = '0.33';
 
 sub rename_files {
     my $code = shift;
