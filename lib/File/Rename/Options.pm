@@ -64,8 +64,8 @@ File::Rename::Options - Option processing for File::Rename
 
 =head1 SYNOPSIS
 
-    use File::Rename::Options
-    my $options = File::Rename::Options::GetOptions
+    use File::Rename::Options;
+    my $options = File::Rename::Options::GetOptions()
         or pod2usage;
 
 =head1 DESCRIPTION
@@ -74,16 +74,17 @@ File::Rename::Options - Option processing for File::Rename
 
 =item C<GetOptions()>
 
-Call C<Getopt::Long::GetOptions> with options for rename script,
+Call C<Getopt::Long::GetOptions()> with options for rename script,
 returning a HASH of options.
 
 =back
 
 =head2 OPTIONS
 
-See C<rename> script for options (in C<@ARGV>).
+See L<rename> script for options (in C<@ARGV>).
 
-See C<File::Rename> for structure of the options HASH
+See L<File::Rename> for structure of the options HASH
+
 =head1 ENVIRONMENT
 
 No environment variables are used.
@@ -105,7 +106,7 @@ Returns C<undef> when there is an error in the options.
 Copyright (C) 2018 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
-it under the same terms as Perl itself, either Perl version 5.8.4 or,
+it under the same terms as Perl itself, either Perl version 5.8 or,
 at your option, any later version of Perl 5 you may have available.
 
 =cut
