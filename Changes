@@ -1,6 +1,6 @@
 Revision history for Perl extension File::Rename.
 
-0.32	Robin Barker 2018-06-08
+0.32	Robin Barker 2018-06-08 - as 0.32-fix
 	Fixed syntax of rmtree() for perl5.16
 
 0.31	Robin Barker 2018-06-05
