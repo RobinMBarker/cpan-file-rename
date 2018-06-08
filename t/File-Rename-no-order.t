@@ -35,4 +35,4 @@ main_argv(
 is_deeply( [ sort( listdir( $dir ) ) ],
 		[qw(bong.txt bung.txt)], 'rename - files' );
 
-File::Path::rmtree $dir;
+File::Path::rmtree($dir);

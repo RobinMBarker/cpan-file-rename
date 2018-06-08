@@ -1,7 +1,7 @@
 use strict;
 
-use File::Spec;
-use File::Path ();
+require File::Spec;
+require File::Path;
 
 sub main_argv { local @ARGV = @_; main () } 
 

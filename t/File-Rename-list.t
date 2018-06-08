@@ -48,7 +48,7 @@ ok( $found, "rename_list - using *FH{SCALAR}");
 diag_rename();
 
 END { 	chdir File::Spec->rootdir;
-	File::Path::rmtree $dir; 
+	File::Path::rmtree($dir); 
 	ok( !-d $dir, "test dir removed");  
 }
  

@@ -81,7 +81,7 @@ ok( (-e $old2 and !-e $old3 and $found),
 diag_rename();
 
 END { 	chdir File::Spec->rootdir;
-	File::Path::rmtree $dir; 
+	File::Path::rmtree($dir); 
 	ok( !-d $dir, "test dir removed");  
 }
  

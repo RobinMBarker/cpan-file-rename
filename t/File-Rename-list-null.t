@@ -50,7 +50,7 @@ is_deeply( [ sort(listdir('.')) ],
 	'rename - list - null' );
 
 END { 	chdir File::Spec->rootdir; 
-	File::Path::rmtree $dir; 
+	File::Path::rmtree($dir); 
 	ok( !-d $dir, "test dir removed");  
 }
  

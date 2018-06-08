@@ -33,4 +33,4 @@ main_argv('-E', 's/i/a/', '-E', 's/g/j/',
 is_deeply( [ sort(listdir($dir)) ],
 		[qw(banj.txt bonj.txt)], 'rename - files' );
 
-File::Path::rmtree $dir;
+File::Path::rmtree($dir);

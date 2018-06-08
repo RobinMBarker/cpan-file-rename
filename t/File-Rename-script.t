@@ -62,5 +62,5 @@ opendir DIR, $dir or die $!;
 is_deeply( [ sort( listdir( $dir ) ) ],
 		[qw(bang.txt bug.txt)], 'rename - list' );
 
-File::Path::rmtree $dir; 
+File::Path::rmtree($dir); 
 
