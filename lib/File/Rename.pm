@@ -9,6 +9,13 @@ use vars qw(@EXPORT_OK $VERSION);
 @EXPORT_OK = qw( rename );
 $VERSION = '0.33';
 
+sub import {
+    my $pack = shift;
+    require File::Rename::Options;
+    local $Exporter::Level = 1;
+    $pack->SUPER::import(@_);
+}
+
 sub rename_files {
     my $code = shift;
     my $options = shift;
