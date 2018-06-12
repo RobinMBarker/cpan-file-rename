@@ -1,5 +1,5 @@
-File-Rename version 0.33
-========================
+File-Rename version 0.99_01
+===========================
 
 File::Rename provides an implementation of Larry Wall's eg/rename
 command.  All I have done is add some error checking and (more recently)
@@ -18,6 +18,9 @@ has similar options to the revised script.
 For Windows, the script is called file-rename to avoid clashes with
 existing rename command.
 
+Version 0.99_01, ... are beta versions for 1.00.
+In 1.00, File::Require::Options is a separate module, 
+not made visible by C<require File::Require>. 
 
 INSTALLATION
 
