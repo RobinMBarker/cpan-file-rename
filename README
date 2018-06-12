@@ -20,7 +20,7 @@ existing rename command.
 
 Version 0.99_01, ... are beta versions for 1.00.
 In 1.00, File::Require::Options is a separate module, 
-not made visible by C<require File::Require>. 
+not made visible by C<require File::Rename>. 
 
 INSTALLATION
 
