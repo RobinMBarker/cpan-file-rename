@@ -27,7 +27,7 @@ ok(
 
 # test 4 
 # use File::Rename includes File::Rename::Options
-my $ok = eval { local @ARGV = (1); File::Rename::Options::GetOptions() };
+my $ok = eval q{ local @ARGV = (1); File::Rename::Options::GetOptions() };
 ok($ok, 'imported - File::Rename::Options::GetOptions' );
 
 
