@@ -3,16 +3,15 @@ package File::Rename;
 use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
-use base qw(Exporter);
-use vars qw(@EXPORT_OK $VERSION);
-
-@EXPORT_OK = qw( rename );
-$VERSION = '0.33';
+our @EXPORT_OK = qw( rename );
+our $VERSION = '0.99_01';
 
 sub import {
+    require Exporter;
+    our @ISA = qw(Exporter);
     my( $pack ) = @_;
-    require File::Rename::Options;
     $pack->export_to_level(1, @_);
+    require File::Rename::Options;
 }
 
 sub rename_files {
