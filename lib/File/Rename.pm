@@ -5,6 +5,9 @@ BEGIN { eval { require warnings; warnings->import } }
 
 package File::Rename::Options;
 
+use vars qw($VERSION);
+$VERSION = '0.33';
+
 use Getopt::Long ();
 
 eval{ Getopt::Long::Configure qw(
@@ -59,7 +62,7 @@ use base qw(Exporter);
 use vars qw(@EXPORT_OK $VERSION);
 
 @EXPORT_OK = qw( rename );
-$VERSION = '0.33';
+$VERSION = '0.33_01';
 
 sub rename_files {
     my $code = shift;
