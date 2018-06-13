@@ -7,7 +7,7 @@ use base qw(Exporter);
 use vars qw(@EXPORT_OK $VERSION);
 
 @EXPORT_OK = qw( rename );
-$VERSION = '0.34';
+$VERSION = '0.35';
 
 package File::Rename::Options;
 
