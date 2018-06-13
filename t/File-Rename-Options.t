@@ -5,7 +5,7 @@
 
 # change 'tests => 1' to 'tests => last_test_to_print';
 
-use Test::More tests => 2;
+use Test::More tests => 3;
 BEGIN { use_ok('File::Rename::Options') };
 
 #########################
@@ -14,4 +14,10 @@ BEGIN { use_ok('File::Rename::Options') };
 
 my $ok = do { local @ARGV = (1); File::Rename::Options::GetOptions() };
 ok($ok, 'File::Rename::Options::GetOptions' );
+
+ok(	
+    $File::Rename::Options::VERSION <= 
+    do { require File::Rename; $File::Rename::VERSION },
+    'File::Rename::Option version not ahead of distribution version'
+)
 
