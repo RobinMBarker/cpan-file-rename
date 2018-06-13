@@ -8,6 +8,7 @@ META.*
 MYMETA.*
 script/
 pm_to_blib
-File-Rename-*
-_build/
+File-Rename-*/
+File-Rename-*.tar.gz
+_build/.
 temp*/
