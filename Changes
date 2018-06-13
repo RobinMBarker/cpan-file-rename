@@ -1,6 +1,6 @@
 Revision history for Perl extension File::Rename.
 
-0.33_01	Robin Barker 2018-06-13
+0.34	Robin Barker 2018-06-13
 	Add $File::Rename::Options::VERSION
 
 0.33	Robin Barker 2018-06-13

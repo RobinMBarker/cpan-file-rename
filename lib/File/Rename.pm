@@ -3,6 +3,12 @@ package File::Rename;
 use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
+use base qw(Exporter);
+use vars qw(@EXPORT_OK $VERSION);
+
+@EXPORT_OK = qw( rename );
+$VERSION = '0.34';
+
 package File::Rename::Options;
 
 use vars qw($VERSION);
@@ -57,12 +63,6 @@ sub GetOptions {
 }
  
 package File::Rename;
-
-use base qw(Exporter);
-use vars qw(@EXPORT_OK $VERSION);
-
-@EXPORT_OK = qw( rename );
-$VERSION = '0.33_01';
 
 sub rename_files {
     my $code = shift;
