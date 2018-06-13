@@ -12,3 +12,4 @@ File-Rename-*/
 File-Rename-*.tar.gz
 _build/
 temp*/
+gzip.bat
