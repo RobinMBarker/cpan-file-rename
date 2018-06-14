@@ -13,7 +13,7 @@ eval{ Getopt::Long::Configure qw(
 	posix_default
 	no_ignore_case
 	no_require_order
-); 1 } or warn $@;
+); 1 } or do { require Carp; Carp::carp($@) };
 
 sub GetOptions {
     my @expression;
