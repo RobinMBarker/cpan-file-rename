@@ -66,17 +66,20 @@ sub rename {
     my($argv, $code, $verbose) = @_;
     if( ref $code ) {
 	if( 'HASH' eq ref $code ) {
-	    require Carp;
 	    if(defined $verbose ) {
+	        require Carp;
 		Carp::carp(<<CARP);
 File::Rename::rename: third argument ($verbose) ignored
 CARP
 	    } 
 	    $verbose = $code;
-	    $code = delete $verbose->{_code}
-	    	or Carp::carp(<<CARP);
+	    $code = delete $verbose->{_code};
+	    unless ( $code ) {
+	    	require Carp;
+		Carp::carp(<<CARP);
 File::Rename::rename: no _code in $verbose
 CARP
+	    }
 
 	}	
     } 
