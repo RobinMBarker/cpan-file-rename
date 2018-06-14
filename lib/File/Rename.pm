@@ -14,8 +14,6 @@ sub import {
     require File::Rename::Options;
 }
 
-sub _warn { require Carp; Carp::carp(@_); }
-
 sub rename_files {
     my $code = shift;
     my $options = shift;
@@ -28,10 +26,10 @@ sub rename_files {
     	if( $was eq $_ ){ }		# ignore quietly
     	elsif( -e $_ and not $options->{over_write} ) { 
 	    if (/\s/ or $was =~ /\s/ ) {
-		_warn  "'$was' not renamed: '$_' already exists\n"; 
+		warn  "'$was' not renamed: '$_' already exists\n"; 
 	    }
 	    else {
-		_warn  "$was not renamed: $_ already exists\n"; 
+		warn  "$was not renamed: $_ already exists\n"; 
 	    }
 	    $errors ++;
 	}
@@ -41,7 +39,7 @@ sub rename_files {
     	elsif( CORE::rename($was,$_)) { 
 		print "$was renamed as $_\n" if $options->{verbose}; 
 	}
-    	else { 	_warn  "Can't rename $was $_: $!\n"; $errors ++; }
+    	else { 	warn  "Can't rename $was $_: $!\n"; $errors ++; }
     }
     return !$errors;
 }
@@ -68,14 +66,15 @@ sub rename {
     my($argv, $code, $verbose) = @_;
     if( ref $code ) {
 	if( 'HASH' eq ref $code ) {
+	    require Carp;
 	    if(defined $verbose ) {
-		_warn(<<CARP);
+		Carp::carp(<<CARP);
 File::Rename::rename: third argument ($verbose) ignored
 CARP
 	    } 
 	    $verbose = $code;
 	    $code = delete $verbose->{_code}
-	    	or _warn(<<CARP);
+	    	or Carp::carp(<<CARP);
 File::Rename::rename: no _code in $verbose
 CARP
 
@@ -99,8 +98,7 @@ CODE
 	    $error =~ s/\"[^#"]*\#line\s+1\n/"/;
 	    $error =~ s/\n\#line\n[^#"]*\"/"/;
 	    $error =~ s/\s*\z/\n/;
-	    require Carp;
-	    Carp::croak($error);
+	    die $error;
 	}
     }
     if( @$argv ) { rename_files $code, $verbose, @$argv }
