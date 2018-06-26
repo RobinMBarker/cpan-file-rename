@@ -1,5 +1,5 @@
-File-Rename version 0.99_01
-===========================
+File-Rename version 0.99
+========================
 
 File::Rename provides an implementation of Larry Wall's eg/rename
 command.  All I have done is add some error checking and (more recently)
