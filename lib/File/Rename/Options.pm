@@ -6,7 +6,7 @@ BEGIN { eval { require warnings; warnings->import } }
 use Getopt::Long ();
 
 use vars qw($VERSION);
-$VERSION = '0.99';	
+$VERSION = '1.00';	
 # VERSION 0.33 was in file File/Rename.pm
 
 eval{ Getopt::Long::Configure qw(

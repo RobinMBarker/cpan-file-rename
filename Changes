@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.00	Robin Barker 2018-07-03
+	File::Rename::Options module 
+
 0.99_02	Robin Barker 2018-06-26
 	Remove spurious C<opendir> in t/File-Rename-script.t
 
