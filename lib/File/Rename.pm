@@ -4,7 +4,7 @@ use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
 our @EXPORT_OK = qw( rename );
-our $VERSION = '1.00';
+our $VERSION = '1.09_01';
 
 sub import {
     require Exporter;
@@ -22,7 +22,16 @@ sub rename_files {
     my $errors;
     for (@_) {
         my $was = $_;
-	$code->();
+	if ( $options->{change_file} ) {
+	    require File::Spec;
+	    my($vol, $dir, $file) = File::Spec->splitpath($_);
+	    $code->() for ($file);
+	    $_ = File::Spec->catpath($vol, $dir, $file);
+	}
+	else {
+	    $code->();
+	}
+
     	if( $was eq $_ ){ }		# ignore quietly
     	elsif( -e $_ and not $options->{over_write} ) { 
 	    if (/\s/ or $was =~ /\s/ ) {

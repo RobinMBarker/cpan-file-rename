@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.09	Robin Barker 2018-09-11
+	Option for renaming file component
+
 1.00	Robin Barker 2018-07-03
 	File::Rename::Options module 
 

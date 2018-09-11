@@ -25,6 +25,7 @@ sub GetOptions {
 	'-h|?|help'	=> \my $help,
 	'-m|man'	=> \my $man,
 	'-V|version'	=> \my $version,
+	'-d|dir'	=> \my $dir,
 	'-e=s'		=> \@expression,
 	'-E=s'		=>
 	    sub {
@@ -39,6 +40,7 @@ sub GetOptions {
 	input_null	=> $null,
 	no_action	=> $nono,
 	over_write	=> $force,
+	change_file	=> $dir,
 	show_help	=> $help,
 	show_manual	=> $man,
 	show_version	=> $version,
