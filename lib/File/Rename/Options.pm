@@ -40,7 +40,7 @@ sub GetOptions {
 	input_null	=> $null,
 	no_action	=> $nono,
 	over_write	=> $force,
-	change_file	=> $dir,
+	filename_only	=> $dir,
 	show_help	=> $help,
 	show_manual	=> $man,
 	show_version	=> $version,

@@ -22,7 +22,7 @@ sub rename_files {
     my $errors;
     for (@_) {
         my $was = $_;
-	if ( $options->{change_file} ) {
+	if ( $options->{filename_only} ) {
 	    require File::Spec;
 	    my($vol, $dir, $file) = File::Spec->splitpath($_);
 	    $code->() for ($file);
@@ -216,6 +216,11 @@ Print names of files to be renamed, but do not rename
 =item B<over_write>
 
 Allow files to be over-written by the renaming, provided by B<-f>. 
+
+=item B<filename_only>
+
+Only apply renaming to the filename component of the path, 
+provided by B<-d>.
 
 =item B<show_help>
 

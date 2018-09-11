@@ -80,6 +80,7 @@ S<[ B<-v> ]>
 S<[ B<-0> ]>
 S<[ B<-n> ]>
 S<[ B<-f> ]>
+S<[ B<-d> ]>
 S<[ B<-e>|B<-E> I<perlexpr>]*|I<perlexpr>>
 S<[ I<files> ]>
 
@@ -124,6 +125,10 @@ No action: print names of files to be renamed, but don't rename.
 =item B<-f>, B<-force>
 
 Over write: allow existing files to be over-written.
+
+=item B<-d>, B<-dir>
+
+Do not rename directory: only rename filename component of path.
 
 =item B<-h>, B<-help>
 
