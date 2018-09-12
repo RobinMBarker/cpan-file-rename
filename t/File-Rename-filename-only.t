@@ -38,7 +38,7 @@ our $warn;
 local $SIG{__WARN__} = sub { $warn .= $_[0] };
 
 my $s = sub { s/foo/bar/ };
-my $h = { filename_only => 1 };
+my $h = options( q(-d) );
  
 test_rename($s, $test_foo, $h); 
 ok( (-e $test_bar and !-e $test_foo and $found), "rename foo->bar");
@@ -52,12 +52,12 @@ test_rename($s, $copy_foo, $h, "$copy_foo not renamed");
 ok( (-e $copy_foo and $found), "rename: file exists"); 
 diag_rename();
 
-test_rename($s, $copy_foo, {over_write=>1, %$h});
+test_rename($s, $copy_foo, options( qw(-d -f) ) );
 ok( (!-e $copy_foo and $found), "rename: over_write"); 
 diag_rename();
 
 create_file($copy_foo);
-test_rename($s, $copy_foo, {over_write=>1, verbose=>1, %$h},
+test_rename($s, $copy_foo, options( qw(-d -f -v) ),
  		undef, "$copy_foo renamed as $copy_bar");
 ok( (!-e $copy_foo and $found), "rename: over_write+verbose"); 
 diag_rename();
@@ -68,15 +68,15 @@ diag_rename();
 
 my $inc = sub { s/(\d+)/ $1 + 1 /e unless /\.old\z/ };
 
-test_rename($inc, $new1, {no_action=>1, %$h}, undef, "rename($new1, $new2)");
+test_rename($inc, $new1, options( qw(-n -d) ), undef, "rename($new1, $new2)");
 ok( (-e $new1 and !-e $new2 and $found), "rename: no_action");
 diag_rename();
 
-test_rename($inc, $new1, {verbose=>1, %$h}, undef, "$new1 renamed as $new2");
+test_rename($inc, $new1, options( qw(-v -d) ), undef, "$new1 renamed as $new2");
 ok( (-e $new2 and !-e $new1 and $found), "rename 1->2");
 diag_rename();
 
-test_rename($inc, $old2, {verbose=>1, %$h}); 
+test_rename($inc, $old2, options( qw(-d -v) ) );
 ok( (-e $old2 and !-e $old3 and $found), 
 	"rename: filename not changed (1->2)");
 diag_rename();

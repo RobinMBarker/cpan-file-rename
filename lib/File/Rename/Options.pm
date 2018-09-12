@@ -6,8 +6,7 @@ BEGIN { eval { require warnings; warnings->import } }
 use Getopt::Long ();
 
 use vars qw($VERSION);
-$VERSION = '1.00';	
-# VERSION 0.33 was in file File/Rename.pm
+$VERSION = '1.01';	
 
 eval{ Getopt::Long::Configure qw(
 	posix_default
@@ -16,6 +15,7 @@ eval{ Getopt::Long::Configure qw(
 ); 1 } or do { require Carp; Carp::carp($@) };
 
 sub GetOptions {
+    my ($no_code) = @_;
     my @expression;
     Getopt::Long::GetOptions(
 	'-v|verbose'	=> \my $verbose,
@@ -46,6 +46,7 @@ sub GetOptions {
 	show_version	=> $version,
     };
     return $options if $help or $man or $version;
+    return $options if $no_code;
 	 
     if( @expression ) {
 	$options->{_code} = join "\n", @expression;

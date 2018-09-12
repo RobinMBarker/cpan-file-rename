@@ -110,4 +110,15 @@ sub diag_rename {
     if( our $print ) { $print =~ s/^/PRINT: /mg; diag $print; }
 }
 
+sub options {
+    local @ARGV = @_;
+    my $opt = do {
+	    require File::Rename::Options; 
+	    File::Rename::Options::GetOptions(1);
+    };
+    die "Bad options '@_'" unless $opt;
+    die "Not options '@ARGV'" if @ARGV;
+    return $opt;
+}
+    
 1;
