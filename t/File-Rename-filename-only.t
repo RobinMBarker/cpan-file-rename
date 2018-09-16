@@ -20,11 +20,11 @@ require 'testlib.pl';
 sub test_rename { goto &test_rename_files; }
 
 my $dir = do { require File::Temp; File::Temp::tempdir() };
-chdir $dir or die;
 my($test_foo, $test_bar, $copy_foo, $copy_bar, $new1, $new2, $old2, $old3) =
+	map { File::Spec->catfile($dir, $_) }
 	qw(test.foo test.bar copy.foo copy.bar 1.new 2.new 2.old 3.old);
 
-my $subdir = 'food';
+my $subdir = File::Spec->catdir($dir, 'food');
 File::Path::mkpath $subdir or die;
 my $sub_test = File::Spec->catfile($subdir,'test.txt');
 
