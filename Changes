@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.09_02	Robin Barker 2018-09-16
+	Fix test failure for perl 5.14
+
 1.09_01	Robin Barker 2018-09-16
 	Option for renaming file component only: filename-only/-d
 
