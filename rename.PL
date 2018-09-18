@@ -126,9 +126,13 @@ No action: print names of files to be renamed, but don't rename.
 
 Over write: allow existing files to be over-written.
 
-=item B<-d>, B<-dir>
+=item B<-d>, B<-filename>
 
 Do not rename directory: only rename filename component of path.
+
+=item B<-path>, B<-fullpath>
+
+Rename full path: including any directory component.  DEFAULT
 
 =item B<-h>, B<-help>
 

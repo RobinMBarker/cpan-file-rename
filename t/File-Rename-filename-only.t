@@ -52,12 +52,12 @@ test_rename($s, $copy_foo, $h, "$copy_foo not renamed");
 ok( (-e $copy_foo and $found), "rename: file exists"); 
 diag_rename();
 
-test_rename($s, $copy_foo, options( qw(-d -f) ) );
+test_rename($s, $copy_foo, options( qw(-filename -f) ) );
 ok( (!-e $copy_foo and $found), "rename: over_write"); 
 diag_rename();
 
 create_file($copy_foo);
-test_rename($s, $copy_foo, options( qw(-d -f -v) ),
+test_rename($s, $copy_foo, options( qw(-nopath -f -v) ),
  		undef, "$copy_foo renamed as $copy_bar");
 ok( (!-e $copy_foo and $found), "rename: over_write+verbose"); 
 diag_rename();
@@ -68,11 +68,13 @@ diag_rename();
 
 my $inc = sub { s/(\d+)/ $1 + 1 /e unless /\.old\z/ };
 
-test_rename($inc, $new1, options( qw(-n -d) ), undef, "rename($new1, $new2)");
+test_rename($inc, $new1, options( qw(-n -nofullpath) ), 
+	undef, "rename($new1, $new2)");
 ok( (-e $new1 and !-e $new2 and $found), "rename: no_action");
 diag_rename();
 
-test_rename($inc, $new1, options( qw(-v -d) ), undef, "$new1 renamed as $new2");
+test_rename($inc, $new1, options( qw(--verbose --filename) ), 
+	undef, "$new1 renamed as $new2");
 ok( (-e $new2 and !-e $new1 and $found), "rename 1->2");
 diag_rename();
 

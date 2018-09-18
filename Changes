@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.09_03	Robin Barker 2018-09-17
+	Change options to closer align to original feature request
+
 1.09_02	Robin Barker 2018-09-16
 	Fix test failure for perl 5.14
 
