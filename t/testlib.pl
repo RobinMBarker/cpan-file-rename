@@ -77,6 +77,7 @@ sub test_rename_function {
     local $/;
     $print = <READ>; 
     close READ or die;
+    unlink 'log';
   }
 
     undef $found;
