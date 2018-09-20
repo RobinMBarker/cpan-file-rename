@@ -65,19 +65,12 @@ sub test_rename_function {
   my ($function, $warning, $printed) = @_;
   our($found, $print, $warn);
 
-  my $buffer;
   { local *STDOUT;
-    open STDOUT, '>', \($buffer = '') or die;
+    open STDOUT, '>', \(my $buffer = '') or die;
     undef $warn;
     $function -> ();
     close STDOUT or die;
-  }
-
-  { local *READ; 
-    open READ, '<', \$buffer or die;
-    local $/;
-    $print = <READ>; 
-    close READ or die;
+    $print = $buffer;
   }
 
     undef $found;
