@@ -65,21 +65,19 @@ sub test_rename_function {
   my ($function, $warning, $printed) = @_;
   our($found, $print, $warn);
 
-  require File::Temp;
-  my $log = File::Temp::tempfile( 'log_XXXX', TMPDIR => 1 );
+  my $buffer;
   { local *STDOUT;
-    open STDOUT, '>'. $log or die "Can't create log file $log: $!\n";
+    open STDOUT, '>', \($buffer = '') or die;
     undef $warn;
     $function -> ();
     close STDOUT or die;
   }
 
   { local *READ; 
-    open READ, '<'. $log or die "Can't read log file $log: $!\n";
+    open READ, '<', \$buffer or die;
     local $/;
     $print = <READ>; 
     close READ or die;
-    unlink $log;
   }
 
     undef $found;
