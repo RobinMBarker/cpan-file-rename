@@ -2,7 +2,7 @@ Revision history for Perl extension File::Rename.
 
 1.09_04 Robin Barker 2018-09-19
 	Added CONTRIBUTING
-	Fixed tempory/testing log file which was not deleted
+	Fixed file 'log' which was supposed to be deleted
 
 1.09_03	Robin Barker 2018-09-17
 	Change options to closer align to original feature request
