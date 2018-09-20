@@ -63,17 +63,14 @@ sub test_rename_list {
 
 sub test_rename_function {
   my ($function, $warning, $printed) = @_;
-  our($found, $print, $warn);
+  our($found, $print, $warn) = ();
 
   { local *STDOUT;
-    open STDOUT, '>', \(my $buffer = '') or die;
-    undef $warn;
+    open STDOUT, '>', \$print or die;
     $function -> ();
     close STDOUT or die;
-    $print = $buffer;
   }
 
-    undef $found;
     if( $warning ) {
 	if( $warn ) {
 	    if( $warn =~ s/^\Q$warning\E\b.*\n//sm ) { $found ++ }
