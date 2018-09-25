@@ -1,5 +1,9 @@
 Revision history for Perl extension File::Rename.
 
+1.10	Robin Barker 2018-09-25
+	Added option --filename [-d] to rename filename component only
+	Added option --fullpath [--path] to rename any part of path 
+
 1.09_04 Robin Barker 2018-09-19
 	Added CONTRIBUTING
 	Fixed file 'log' which was supposed to be deleted

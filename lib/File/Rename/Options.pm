@@ -6,7 +6,7 @@ BEGIN { eval { require warnings; warnings->import } }
 use Getopt::Long ();
 
 use vars qw($VERSION);
-$VERSION = '1.09_03';	
+$VERSION = '1.10';	
 
 eval{ Getopt::Long::Configure qw(
 	posix_default
