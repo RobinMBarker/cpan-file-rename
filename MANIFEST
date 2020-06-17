@@ -3,7 +3,6 @@ CONTRIBUTING
 Build.PL
 Makefile.PL
 MANIFEST
-MANIFEST.SKIP
 README
 t/File-Rename.t
 t/File-Rename-E.t
