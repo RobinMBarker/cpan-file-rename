@@ -16,12 +16,12 @@ my $_exist = exists $maniread->{$0};
 diag "MANFIEST:$0\t$maniread->{$0}" if $_exist;
 ok( !$_exist, "this test file ($0) not in MANIFEST");
 
-{ 
+my @filecheck = do {
     local $SIG{__WARN__} = sub { diag $_[0] };
-    my @filecheck = ExtUtils::Manifest::filecheck();
-    is_deeply( \@filecheck, [],
+    ExtUtils::Manifest::filecheck();
+};
+is_deeply( \@filecheck, [],
 	"MANIFEST: filecheck() found no extra files");
-}
 
 my @skipped = do {
     local $SIG{__WARN__} = 
