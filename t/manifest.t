@@ -19,7 +19,9 @@ ok( !$_exist, "this test file ($0) not in MANIFEST");
 my $skip = exists $maniread->{'MANIFEST.SKIP'};
 ok( !$skip, "MANIFEST.SKIP not in MANIFEST");
 
-local $SIG{__WARN__} = sub { diag $_[0] };
-my @filecheck = ExtUtils::Manifest::filecheck();
-is_deeply( \@filecheck, [],
+{ 
+    local $SIG{__WARN__} = sub { diag $_[0] };
+    my @filecheck = ExtUtils::Manifest::filecheck();
+    is_deeply( \@filecheck, [],
 	"MANIFEST: filecheck(): no extra files");
+}
