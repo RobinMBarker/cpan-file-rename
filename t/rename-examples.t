@@ -59,6 +59,7 @@ for ( @examples ) {
     s/\n+\z//;
     my $example = $_;
     s/\A\s+$generic\s+//;
+    
     my @args = split;
     for (@args) { s/\A'(.*)'\z/$1/; }
 
@@ -66,6 +67,11 @@ for ( @examples ) {
     create(qw(1 foo.bak baa));
     chdir $dir or die $!;
     mkdir 'my_new_dir' or die $!;
+
+    if ( $args[-1] =~ /\A\*/ ) {
+	my @glob = glob(pop @args);
+	push @args, @glob;
+    }
 
     my $ok = eval { main_argv( @args ); 1 }; 
     ok( $ok, "example:$example" );
