@@ -17,4 +17,5 @@
 ^File-Rename-\d+\.\d+(_\d+)?/
 ^temp\d+/
 ^PACKAGING$
-^t/manifest.t$
+^t/manifest\.t$
+^t/pod\b.*\.t$
