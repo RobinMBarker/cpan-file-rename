@@ -9,14 +9,14 @@ eval { require Pod::Parser } or
 
 package File::Rename::Test::Parser;
 our @ISA = qw(Pod::Parser);
-our @verbatim;
 
+sub begin_pod { shift->{-verbatim} = []; }
 sub command { return }
 sub textblock { return }
 sub interior_sequence { return }
 sub verbatim {
-    my ($parser, $paragraph) = @_;
-    push @verbatim, $paragraph;
+    my ($self, $text) = @_;
+    push @{$self->{-verbatim}}, $text;
 }
 
 
@@ -31,11 +31,10 @@ my $inc_script = $INC{$script};
 BAIL_OUT "\$INC($script) = '$inc_script', missing\n" 
     unless $inc_script and -e $inc_script;  
 
-File::Rename::Test::Parser->new
-			  ->parse_from_file( $inc_script );
+my $parser = File::Rename::Test::Parser->new;
+$parser->parse_from_file( $inc_script );
 
-my @examples = grep /\s+$generic\s/,
-		    	@File::Rename::Test::Parser::verbatim;
+my @examples = grep /\s+$generic\s/, @{$parser->{-verbatim}};
 
 #########################
 
