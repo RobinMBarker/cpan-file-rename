@@ -7,19 +7,16 @@ BEGIN { push @INC, qw(blib/script) if -d 'blib' };
 eval { require Pod::Parser } or
 	plan skip_all => q(No Pod::Parser);
 
-eval { require IO::ScalarArray } or
-	plan skip_all => q(No IO::ScalarArray);
-
 package File::Rename::Test::Parser;
 our @ISA = qw(Pod::Parser);
+our @verbatim;
 
 sub command { return }
 sub textblock { return }
 sub interior_sequence { return }
 sub verbatim {
     my ($parser, $paragraph) = @_;
-    my $out_fh = $parser->output_handle();
-    print $out_fh $paragraph;
+    push @verbatim, $paragraph;
 }
 
 
@@ -35,10 +32,10 @@ BAIL_OUT "\$INC($script) = '$inc_script', missing\n"
     unless $inc_script and -e $inc_script;  
 
 File::Rename::Test::Parser->new
-    ->parse_from_file(	$inc_script,
-	    		IO::ScalarArray->new(\my @verbatim) );
+			  ->parse_from_file( $inc_script );
 
-my @examples = grep /\s+$generic\s/, @verbatim;
+my @examples = grep /\s+$generic\s/,
+		    	@File::Rename::Test::Parser::verbatim;
 
 #########################
 
