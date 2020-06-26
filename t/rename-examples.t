@@ -9,17 +9,18 @@ eval { require Pod::Parser } or
 
 package File::Rename::Test::Parser;
 our @ISA = qw(Pod::Parser);
+our $key = __PACKAGE__;
 
-sub begin_pod { shift->{__PACKAGE__} = []; }
+sub begin_pod { shift->{$key} = []; }
 sub command { return }
 sub textblock { return }
 sub interior_sequence { return }
 sub verbatim {
     my ($self, $text) = @_;
-    push @{$self->{__PACKAGE__}}, $text;
+    push @{$self->{$key}}, $text;
 }
 
-sub data { @{shift->{__PACKAGE__}} }
+sub data { @{shift->{$key}} }
 
 package main;
 
@@ -34,6 +35,7 @@ BAIL_OUT "\$INC($script) = '$inc_script', missing\n"
 
 my $parser = File::Rename::Test::Parser->new;
 $parser->parse_from_file( $inc_script );
+# require Data::Dumper; diag Data::Dumper::Dumper($parser);
 
 my @examples = grep /\s+$generic\s/, $parser->data;
 
