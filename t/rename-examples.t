@@ -36,8 +36,6 @@ BAIL_OUT "\$INC($script) = '$inc_script', missing\n"
 
 my $parser = File::Rename::Test::Parser->new;
 $parser->parse_from_file( $inc_script );
-# require Data::Dumper;
-# diag Data::Dumper::Dumper($parser);  
 my @examples = grep /\s+$generic\s/, $parser->data;
 
 #########################
