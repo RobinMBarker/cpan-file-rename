@@ -25,7 +25,8 @@ sub data { @{shift->{$key}} }
 package main;
 
 my $generic = 'rename';
-my $script = ($^O =~ m{Win} ? 'file-'.$generic : $generic);
+my $script = ($^O =~ m{Win} ? 'file-'.$generic :
+					$generic);
 eval { require($script) } or
     BAIL_OUT qq{require($script)};
 
@@ -35,20 +36,22 @@ BAIL_OUT "\$INC($script) = '$inc_script', missing\n"
 
 my $parser = File::Rename::Test::Parser->new;
 $parser->parse_from_file( $inc_script );
-# require Data::Dumper; diag Data::Dumper::Dumper($parser);
-
+# require Data::Dumper;
+# diag Data::Dumper::Dumper($parser);  
 my @examples = grep /\s+$generic\s/, $parser->data;
 
 #########################
 
-# Insert your test code below, the Test::More module 
-# is use()ed here so read its man page ( perldoc Test::More ) 
+# Insert your test code below, the Test::More
+# module is use()ed here so read its man page
+# ( perldoc Test::More ) 
 # for help writing this test script.
 
 plan tests => 2 + (@examples || 1);
 like( $inc_script, qr{/ $script \z}msx,
 	"required $script is $inc_script");
-ok( scalar(@examples) > 1, "enough examples in $inc_script" );
+ok( scalar(@examples) > 1,
+	"enough examples in $inc_script" );
 # Larry Wall wrote 2 examples in 1992!
 
 unshift @INC, 't' if -d 't';
