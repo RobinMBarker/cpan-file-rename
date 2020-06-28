@@ -5,7 +5,7 @@ use Test::More;
 BEGIN { push @INC, qw(blib/script) if -d 'blib' };
 
 eval { require Pod::Parser } or
-	plan skip_all => q(No Pod::Parser);
+	plan skip_all => qq(No Pod::Parser\n$@);
 
 package File::Rename::Test::Parser;
 our @ISA = qw(Pod::Parser);
@@ -28,7 +28,7 @@ my $generic = 'rename';
 my $script = ($^O =~ m{Win} ? 'file-'.$generic :
 					$generic);
 eval { require($script) } or
-    BAIL_OUT qq{require($script)};
+    BAIL_OUT qq{Can't require $script\n$@};
 
 my $inc_script = $INC{$script};
 BAIL_OUT "\$INC($script) = '$inc_script', missing\n" 
