@@ -2,7 +2,9 @@ use strict;
 
 use Test::More;
 
-BEGIN { push @INC, qw(blib/script) if -d 'blib' };
+push @INC, qw(blib/script) if -d 'blib';
+unshift @INC, qw(t) if -d 't';
+require 'testlib.pl';
 
 eval { require Pod::Parser } or
 	plan skip_all => qq(No Pod::Parser\n$@);
@@ -25,8 +27,7 @@ sub data { @{shift->{$key}} }
 package main;
 
 my $generic = 'rename';
-my $script = ($^O =~ m{Win} ? 'file-'.$generic :
-					$generic);
+my $script = script_name();
 eval { require($script) } or
     BAIL_OUT qq{Can't require $script\n$@};
 
