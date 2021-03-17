@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.19_01	Robin Barker 2021-03-17
+	Fix Makefile and tests to find script on darwin
+
 1.13	Robin Barker 2020-06-17
         Fix 'examples' test script to do file globbing
 
