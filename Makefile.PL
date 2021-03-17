@@ -4,7 +4,7 @@ use strict;
 use File::Spec;
 use ExtUtils::MakeMaker;
 my $script = File::Spec->catfile( 'script',
-		    $INC{'ExtUtis/MM_MSWin32.pm'}
+		    $INC{'ExtUtils/MM_Win32.pm'}
 			? 'file-rename' : 'rename' );
 
 WriteMakefile(
