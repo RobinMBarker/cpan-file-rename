@@ -2,11 +2,11 @@
 # output from Module::Build::Compat version 0.03
 use strict;
 use File::Spec;
+use ExtUtils::MakeMaker;
 my $script = File::Spec->catfile( 'script',
-		    $^O =~ /win/i 
+		    $INC{'ExtUtis/MM_MSWin32.pm'}
 			? 'file-rename' : 'rename' );
 
-use ExtUtils::MakeMaker;
 WriteMakefile(
           NAME		=> 'File::Rename',
           VERSION_FROM	=> 'lib/File/Rename.pm',
