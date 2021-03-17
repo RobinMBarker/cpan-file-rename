@@ -4,7 +4,7 @@ use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
 our @EXPORT_OK = qw( rename );
-our $VERSION = '1.13_01';
+our $VERSION = '1.19_01';
 
 sub import {
     require Exporter;

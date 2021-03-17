@@ -9,7 +9,14 @@
 use Test::More tests => 4;
 BEGIN { push @INC, qw(blib/script) if -d 'blib' };
 
-my $script = ($^O =~ m{Win} ? 'file-rename' : 'rename');
+my $is_windows;
+if (my $os = eval { require Perl::OSType; Perl::OSType::os_type(); } ) {
+    $is_windows = $os eq 'Windows'
+}
+else {
+    $is_windows = ($^O =~ m{Win});
+}
+my $script = ($is_windows ? 'file-rename' : 'rename');
 my $require_ok =  eval { require($script) };
 ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
