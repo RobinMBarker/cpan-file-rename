@@ -112,19 +112,14 @@ sub options {
     return $opt;
 }
     
+sub is_windows {
+    return ($^O =~ m{Win}) if $] < 5.014;
+    require Perl::OSType; 
+    return Perl::OSType::is_os_type('Windows'); 
+} 
+
 sub script_name {
-    my $is_windows;
-    if (my $os = eval {
-                     require Perl::OSType; 
-                     Perl::OSType::os_type(); 
-	          } 
-    ) {
-        $is_windows = $os eq 'Windows'
-    }
-    else {
-        $is_windows = ($^O =~ m{Win});
-    }
-    return +($is_windows ? 'file-rename' : 'rename');
+    return +(is_windows() ? 'file-rename' : 'rename');
 }
 
 1;
