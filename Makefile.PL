@@ -3,9 +3,11 @@
 use strict;
 use File::Spec;
 use ExtUtils::MakeMaker;
-my $is_win = ( $] < 5.014 ? $INC{'ExtUtils/MM_Win32.pm'}
-		: do { 	require Perl::OSType;
-		    	Perl::OSType::is_os_type('Windows') } );
+
+my $has_os = eval { require Perl::OSType; };
+warn "No Perl::OSType\n" unless ($has_os or $] < 5.014);
+my $is_win = ( $has_os ? Perl::OSType::is_os_type('Windows') 
+		 	: $INC{'ExtUtils/MM_Win32.pm'} );
 my $script = File::Spec->catfile( 'script',
 			$is_win ? 'file-rename' : 'rename' );
 

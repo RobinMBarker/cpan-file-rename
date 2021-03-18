@@ -113,9 +113,13 @@ sub options {
 }
     
 sub is_windows {
-    return ($^O =~ m{Win}) if $] < 5.014;
-    require Perl::OSType; 
-    return Perl::OSType::is_os_type('Windows'); 
+    unless ( $] < 5.014 ) {
+	if ( eval { require Perl::OSType; } ) { 
+            return Perl::OSType::is_os_type('Windows'); 
+	}
+	diag $@;
+    }
+    return ($^O =~ m{Win}) 
 } 
 
 sub script_name {
