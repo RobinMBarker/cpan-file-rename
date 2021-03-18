@@ -1,5 +1,9 @@
 Revision history for Perl extension File::Rename.
 
+1.19_02 Robin Barker 2021-03-18
+	More robust OSType handling
+	Does not include Build.PL - to test Makefile.PL
+
 1.19_01	Robin Barker 2021-03-17
 	Fix Makefile and tests to find script on darwin
 
