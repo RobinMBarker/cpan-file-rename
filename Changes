@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.19_03 Robin Barker 2021-03-19
+	Fix META.* for Makefile.PL
+
 1.19_02 Robin Barker 2021-03-18
 	More robust OSType handling
 	Does not include Build.PL - to test Makefile.PL
