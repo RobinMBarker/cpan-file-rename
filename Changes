@@ -1,5 +1,7 @@
 Revision history for Perl extension File::Rename.
 
+1.19_04 Robin Barker 2021-03-20
+	built with: gmake COMPRESS="perl bin/gzip" dist
 1.19_03 Robin Barker 2021-03-19
 	Fix META.* for Makefile.PL
 
