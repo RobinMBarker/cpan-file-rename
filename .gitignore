@@ -14,3 +14,5 @@ _build/
 temp*/
 gzip.bat
 *.bak
+File-Rename-*.tar
+File-Rename-*.zip
