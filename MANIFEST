@@ -1,5 +1,6 @@
 Changes
 CONTRIBUTING
+Build.PL
 Makefile.PL
 MANIFEST
 README
@@ -23,5 +24,3 @@ lib/File/Rename.pm
 lib/File/Rename/Options.pm
 rename.PL
 examples/rename.pl
-META.yml
-META.json

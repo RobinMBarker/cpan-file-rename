@@ -19,3 +19,4 @@
 ^PACKAGING$
 ^t/manifest\.t$
 ^t/pod\b.*\.t$
+^bin/gzip
