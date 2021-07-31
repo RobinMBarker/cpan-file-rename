@@ -81,6 +81,7 @@ S<[ B<-0> ]>
 S<[ B<-n> ]>
 S<[ B<-f> ]>
 S<[ B<-d> ]>
+S<[ B<-u> ]>
 S<[ B<-e>|B<-E> I<perlexpr>]*|I<perlexpr>>
 S<[ I<files> ]>
 
@@ -158,6 +159,10 @@ Manual: print manual page.
 =item B<-V>, B<--version>
 
 Version: show version number.
+
+=item B<-u>, B<--unicode>
+
+Unicode: enable unicode_strings feature in perl
 
 =item B<-e>
 
