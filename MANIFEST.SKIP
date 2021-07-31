@@ -20,3 +20,4 @@
 ^t/manifest\.t$
 ^t/pod\b.*\.t$
 ^bin/gzip
+^bin/unum
