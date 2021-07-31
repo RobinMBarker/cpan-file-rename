@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.29_01 Robin Narker 2021-07-31
+    Add -u to do utf8::upgrade and unicode_strings
+
 1.20	Robin Barker 2021-03-22
 	On darwin, when built with ExtUtils::MakeMaker, 
 	builds the correct script and passes tests; see

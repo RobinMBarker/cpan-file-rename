@@ -44,9 +44,17 @@ This module requires these other modules and libraries:
 File::Basename File::Path File::Spec Getopt::Long
 (all included with Perl). 
 
+Unicode support depends on Perl version 5.12.0.
+
 Testing requires File::Temp and Test::More which are
 available with perl 5.6.0.  I have successfully installed
 those modules for perl 5.005_05 and tested this module.
+
+LIMITATIONS
+
+File::Rename treats strings as filenames. The original code expected
+filenames to be ascii.  This module (and Perl itself) does not 
+upgrade filenames to unicode (encoded as utf8) by default.
 
 COPYRIGHT AND LICENCE
 
