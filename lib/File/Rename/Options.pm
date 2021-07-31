@@ -6,12 +6,12 @@ BEGIN { eval { require warnings; warnings->import } }
 use Getopt::Long ();
 
 use vars qw($VERSION);
-$VERSION = '1.10';	
+$VERSION = '1.10';
 
 eval{ Getopt::Long::Configure qw(
-	posix_default
-	no_ignore_case
-	no_require_order
+    posix_default
+    no_ignore_case
+    no_require_order
 ); 1 } or do { require Carp; Carp::carp($@) };
 
 sub GetOptions {
@@ -19,45 +19,45 @@ sub GetOptions {
     my @expression;
     my $fullpath = 1;
     Getopt::Long::GetOptions(
-	'-v|verbose'	=> \my $verbose,
-	'-0|null'	=> \my $null,
-	'-n|nono'	=> \my $nono,
-	'-f|force'	=> \my $force,
-	'-h|?|help'	=> \my $help,
-	'-m|man'	=> \my $man,
-	'-V|version'	=> \my $version,
-	'-d|filename'	=> sub { undef $fullpath },
-	'-path|fullpath!' => \$fullpath,
-	'-e=s'		=> \@expression,
-	'-E=s'		=>
-	    sub {
-		my(undef, $e) = @_;
-		$e .= ';'; 
-		push @expression, $e; 
-	    },
-     '-u|uncode'    => \my $unicode,
+        '-v|verbose'    => \my $verbose,
+        '-0|null'       => \my $null,
+        '-n|nono'       => \my $nono,
+        '-f|force'      => \my $force,
+        '-h|?|help'     => \my $help,
+        '-m|man'        => \my $man,
+        '-V|version'    => \my $version,
+        '-d|filename'   => sub { undef $fullpath },
+        '-path|fullpath!' => \$fullpath,
+        '-e=s'          => \@expression,
+        '-E=s' =>
+            sub {
+                my(undef, $e) = @_;
+                $e .= ';'; 
+                push @expression, $e; 
+            },
+        '-u|uncode'    => \my $unicode,
     ) or return;
 
     my $options = {
-	verbose 	=> $verbose,
-	input_null	=> $null,
-	no_action	=> $nono,
-	over_write	=> $force,
-	filename_only	=> !$fullpath,
-	show_help	=> $help,
-	show_manual	=> $man,
-	show_version	=> $version,
-    unicode_strings => $unicode,
+        verbose         => $verbose,
+        input_null      => $null,
+        no_action       => $nono,
+        over_write      => $force,
+        filename_only   => !$fullpath,
+        show_help       => $help,
+        show_manual     => $man,
+        show_version    => $version,
+        unicode_strings => $unicode,
     };
     return $options if $no_code;
     return $options if $help or $man or $version;
-	 
+     
     if( @expression ) {
-	$options->{_code} = join "\n", @expression;
+        $options->{_code} = join "\n", @expression;
     }
     else { 
-	return unless @ARGV;
-	$options->{_code} = shift @ARGV;
+        return unless @ARGV;
+        $options->{_code} = shift @ARGV;
     } 
     return $options;
 }

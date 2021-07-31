@@ -30,33 +30,33 @@ sub rename_files {
     my $errors;
     for (@_) {
         my $was = $_;
-	if ( $options->{filename_only} ) {
-	    require File::Spec;
-	    my($vol, $dir, $file) = File::Spec->splitpath($_);
-	    $sub->() for ($file);
-	    $_ = File::Spec->catpath($vol, $dir, $file);
-	}
-	else {
-	    $sub->();
-	}
+        if ( $options->{filename_only} ) {
+            require File::Spec;
+            my($vol, $dir, $file) = File::Spec->splitpath($_);
+            $sub->() for ($file);
+            $_ = File::Spec->catpath($vol, $dir, $file);
+        }
+        else {
+            $sub->();
+        }
 
-    	if( $was eq $_ ){ }		# ignore quietly
-    	elsif( -e $_ and not $options->{over_write} ) { 
-	    if (/\s/ or $was =~ /\s/ ) {
-		warn  "'$was' not renamed: '$_' already exists\n"; 
-	    }
-	    else {
-		warn  "$was not renamed: $_ already exists\n"; 
-	    }
-	    $errors ++;
-	}
-    	elsif( $options->{no_action} ) { 
-		print "rename($was, $_)\n";
-	}
-    	elsif( CORE::rename($was,$_)) { 
-		print "$was renamed as $_\n" if $options->{verbose}; 
-	}
-    	else { 	warn  "Can't rename $was $_: $!\n"; $errors ++; }
+        if( $was eq $_ ){ }     # ignore quietly
+        elsif( -e $_ and not $options->{over_write} ) { 
+            if (/\s/ or $was =~ /\s/ ) {
+                warn  "'$was' not renamed: '$_' already exists\n"; 
+            }
+            else {
+                warn  "$was not renamed: $_ already exists\n"; 
+            }
+            $errors ++;
+        }
+        elsif( $options->{no_action} ) { 
+            print "rename($was, $_)\n";
+        }
+        elsif( CORE::rename($was,$_)) { 
+            print "$was renamed as $_\n" if $options->{verbose}; 
+        }
+        else {  warn  "Can't rename $was $_: $!\n"; $errors ++; }
     }
     return !$errors;
 }
@@ -65,61 +65,61 @@ sub rename_list {
     my($code, $options, $fh, $file) = @_;
     _default(\$options); 
     print "Reading filenames from ",
-	( defined $file ?		$file 
-	: defined *{$fh}{SCALAR} and
-	  defined ${*{$fh}{SCALAR}} ?	${*{$fh}{SCALAR}}
-	:	 			"file handle ($fh)"
-	),
-	"\n" if $options->{verbose};
+        ( defined $file ?               $file 
+        : defined *{$fh}{SCALAR} and
+          defined ${*{$fh}{SCALAR}} ?   ${*{$fh}{SCALAR}}
+        :                               "file handle ($fh)"
+        ),
+        "\n" if $options->{verbose};
     my @file;
     {
-	local $/ = "\0" if $options->{input_null};
-	chop(@file = <$fh>);
-    }	
+        local $/ = "\0" if $options->{input_null};
+        chop(@file = <$fh>);
+    }
     rename_files $code, $options,  @file;
 }
 
 sub rename { 
     my($argv, $code, $verbose) = @_;
     if( ref $code ) {
-	if( 'HASH' eq ref $code ) {
-	    if(defined $verbose ) {
-	        require Carp;
-		Carp::carp(<<CARP);
+    if( 'HASH' eq ref $code ) {
+        if(defined $verbose ) {
+            require Carp;
+            Carp::carp(<<CARP);
 File::Rename::rename: third argument ($verbose) ignored
 CARP
-	    } 
-	    $verbose = $code;
-	    $code = delete $verbose->{_code};
-	    unless ( $code ) {
-	    	require Carp;
-		Carp::carp(<<CARP);
+        } 
+        $verbose = $code;
+        $code = delete $verbose->{_code};
+        unless ( $code ) {
+            require Carp;
+            Carp::carp(<<CARP);
 File::Rename::rename: no _code in $verbose
 CARP
-	    }
+        }
 
-	}	
+    }
     } 
     unless( ref $code ) {
-	if( my $eval = eval <<CODE ) 
+    if( my $eval = eval <<CODE ) 
 sub {
 #line 1
 $code
 #line
 }
 CODE
-	{	
-	    $code = $eval;
-	} 
-	else {
-	    my $error = $@;
-	    $error =~ s/\(eval\s+\d+\)/\(user-supplied code\)/g;
-	    $error =~ s/\s+line\s+1\b//g unless $code =~ /\n/;
-	    $error =~ s/\"[^#"]*\#line\s+1\n/"/;
-	    $error =~ s/\n\#line\n[^#"]*\"/"/;
-	    $error =~ s/\s*\z/\n/;
-	    die $error;
-	}
+    {
+        $code = $eval;
+    } 
+    else {
+        my $error = $@;
+        $error =~ s/\(eval\s+\d+\)/\(user-supplied code\)/g;
+        $error =~ s/\s+line\s+1\b//g unless $code =~ /\n/;
+        $error =~ s/\"[^#"]*\#line\s+1\n/"/;
+        $error =~ s/\n\#line\n[^#"]*\"/"/;
+        $error =~ s/\s*\z/\n/;
+        die $error;
+    }
     }
     if( @$argv ) { rename_files $code, $verbose, @$argv }
     else { rename_list $code, $verbose, \*STDIN, 'STDIN' }
@@ -142,7 +142,7 @@ File::Rename - Perl extension for renaming multiple files
 
 =head1 SYNOPSIS
 
-  use File::Rename qw(rename);		# hide CORE::rename
+  use File::Rename qw(rename);          # hide CORE::rename
   rename \@ARGV, sub { s/\.pl\z/.pm/ }, 1;
 
   use File::Rename;
