@@ -22,7 +22,6 @@ sub rename_files {
     my $sub = $code;
     if ( $options->{unicode_strings} ) {
         $sub = sub {    
-            use utf8;
              use feature 'unicode_strings';
             utf8::upgrade $_;               
             $code->(); 
