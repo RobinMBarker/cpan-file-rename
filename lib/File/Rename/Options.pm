@@ -9,10 +9,10 @@ use vars qw($VERSION);
 $VERSION = '1.10';
 
 eval{ Getopt::Long::Configure qw(
-    posix_default
-    no_ignore_case
-    no_require_order
-); 1 } or do { require Carp; Carp::carp($@) };
+      posix_default
+      no_ignore_case
+      no_require_order
+    ); 1 } or do { require Carp; Carp::carp($@) };
 
 sub GetOptions {
     my ($no_code) = @_;
@@ -32,11 +32,11 @@ sub GetOptions {
         '-E=s' =>
             sub {
                 my(undef, $e) = @_;
-                $e .= ';'; 
-                push @expression, $e; 
+                $e .= ';';
+                push @expression, $e;
             },
         '-u|uncode'    => \my $unicode,
-    ) or return;
+      ) or return;
 
     my $options = {
         verbose         => $verbose,
@@ -51,14 +51,14 @@ sub GetOptions {
     };
     return $options if $no_code;
     return $options if $help or $man or $version;
-     
+
     if( @expression ) {
         $options->{_code} = join "\n", @expression;
     }
-    else { 
+    else {
         return unless @ARGV;
         $options->{_code} = shift @ARGV;
-    } 
+    }
     return $options;
 }
 

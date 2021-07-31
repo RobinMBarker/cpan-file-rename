@@ -17,15 +17,15 @@ sub import {
 sub rename_files {
     my $code = shift;
     my $options = shift;
-    _default(\$options); 
- 
+    _default(\$options);
+
     my $sub = $code;
     if ( $options->{unicode_strings} ) {
-        $sub = sub {    
-             use feature 'unicode_strings';
-            utf8::upgrade $_;               
-            $code->(); 
-        };
+        $sub = sub {
+            use feature 'unicode_strings';
+            utf8::upgrade $_;
+            $code->();
+          };
     }
     my $errors;
     for (@_) {
@@ -41,36 +41,36 @@ sub rename_files {
         }
 
         if( $was eq $_ ){ }     # ignore quietly
-        elsif( -e $_ and not $options->{over_write} ) { 
+        elsif( -e $_ and not $options->{over_write} ) {
             if (/\s/ or $was =~ /\s/ ) {
-                warn  "'$was' not renamed: '$_' already exists\n"; 
+                warn  "'$was' not renamed: '$_' already exists\n";
             }
             else {
-                warn  "$was not renamed: $_ already exists\n"; 
+                warn  "$was not renamed: $_ already exists\n";
             }
             $errors ++;
         }
-        elsif( $options->{no_action} ) { 
+        elsif( $options->{no_action} ) {
             print "rename($was, $_)\n";
         }
-        elsif( CORE::rename($was,$_)) { 
-            print "$was renamed as $_\n" if $options->{verbose}; 
+        elsif( CORE::rename($was,$_)) {
+            print "$was renamed as $_\n" if $options->{verbose};
         }
         else {  warn  "Can't rename $was $_: $!\n"; $errors ++; }
     }
     return !$errors;
 }
 
-sub rename_list { 
+sub rename_list {
     my($code, $options, $fh, $file) = @_;
-    _default(\$options); 
+    _default(\$options);
     print "Reading filenames from ",
-        ( defined $file ?               $file 
+      ( defined $file ?                 $file
         : defined *{$fh}{SCALAR} and
           defined ${*{$fh}{SCALAR}} ?   ${*{$fh}{SCALAR}}
         :                               "file handle ($fh)"
-        ),
-        "\n" if $options->{verbose};
+      ),
+      "\n" if $options->{verbose};
     my @file;
     {
         local $/ = "\0" if $options->{input_null};
@@ -79,47 +79,47 @@ sub rename_list {
     rename_files $code, $options,  @file;
 }
 
-sub rename { 
+sub rename {
     my($argv, $code, $verbose) = @_;
     if( ref $code ) {
-    if( 'HASH' eq ref $code ) {
-        if(defined $verbose ) {
-            require Carp;
-            Carp::carp(<<CARP);
+        if( 'HASH' eq ref $code ) {
+            if(defined $verbose ) {
+                require Carp;
+                Carp::carp(<<CARP);
 File::Rename::rename: third argument ($verbose) ignored
 CARP
-        } 
-        $verbose = $code;
-        $code = delete $verbose->{_code};
-        unless ( $code ) {
-            require Carp;
-            Carp::carp(<<CARP);
+            }
+            $verbose = $code;
+            $code = delete $verbose->{_code};
+            unless ( $code ) {
+                require Carp;
+                Carp::carp(<<CARP);
 File::Rename::rename: no _code in $verbose
 CARP
-        }
+            }
 
+        }
     }
-    } 
     unless( ref $code ) {
-    if( my $eval = eval <<CODE ) 
+        if( my $eval = eval <<CODE )
 sub {
 #line 1
 $code
 #line
 }
 CODE
-    {
-        $code = $eval;
-    } 
-    else {
-        my $error = $@;
-        $error =~ s/\(eval\s+\d+\)/\(user-supplied code\)/g;
-        $error =~ s/\s+line\s+1\b//g unless $code =~ /\n/;
-        $error =~ s/\"[^#"]*\#line\s+1\n/"/;
-        $error =~ s/\n\#line\n[^#"]*\"/"/;
-        $error =~ s/\s*\z/\n/;
-        die $error;
-    }
+        {
+            $code = $eval;
+        }
+        else {
+            my $error = $@;
+            $error =~ s/\(eval\s+\d+\)/\(user-supplied code\)/g;
+            $error =~ s/\s+line\s+1\b//g unless $code =~ /\n/;
+            $error =~ s/\"[^#"]*\#line\s+1\n/"/;
+            $error =~ s/\n\#line\n[^#"]*\"/"/;
+            $error =~ s/\s*\z/\n/;
+            die $error;
+        }
     }
     if( @$argv ) { rename_files $code, $verbose, @$argv }
     else { rename_list $code, $verbose, \*STDIN, 'STDIN' }
