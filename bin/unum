@@ -1,0 +1,17 @@
+use strict;
+use warnings;
+
+use charnames ();
+use open ':std', ':utf8';
+
+@ARGV = map glob, @ARGV;
+
+for (@ARGV) {
+    print "\n$_\n" if @ARGV>1;
+    for my $ch (/(.)/g) {
+        my $ord = ord $ch;
+        my $hex = sprintf '%#x', $ord;
+        my $name = charnames::viacode($ord);
+        print "$ch\t$hex\t$name\n";
+    }
+}
