@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.29_03 Robin Narker 2021-08-01
+    Fix tests which should skip
+
 1.29_02 Robin Narker 2021-08-01
     Add File::Rename::Unicode to hide C<use feature>
 
