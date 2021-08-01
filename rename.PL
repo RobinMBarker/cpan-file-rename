@@ -60,6 +60,7 @@ sub mod_version {
     print ' using File::Rename version '.  $File::Rename::VERSION;
     print ', File::Rename::Options version '. $File::Rename::Options::VERSION
         if (eval $File::Rename::Options::VERSION) < (eval $File::Rename::VERSION);
+    # ignore $File::Rename::Unicode::VERSION
     print "\n\n";
     exit 0
 }   

@@ -1,13 +1,13 @@
-# Before `make install' is performed this script should be runnable with
-# `make test'. 
+# This test is ill conceived.  
+# The file it creates may not recognisably have an en-dash
+# It works without using the File::Rename unicode_strings option
+# RMB 2021-08-01
 
-#########################
+use Test::More;
+plan skip_all => 'Need perl 5.14.0 for \N', 2 if $] < 5.016;
+plan tests => 2;
 
-# change 'tests => 1' to 'tests => last_test_to_print';
-
-use Test::More tests => 2;
-
-BEGIN { use_ok('File::Rename') };
+require_ok('File::Rename');
 
 #########################
 

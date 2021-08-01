@@ -24,5 +24,6 @@ t/rename-ostype.t
 t/testlib.pl
 lib/File/Rename.pm
 lib/File/Rename/Options.pm
+lib/File/Rename/Unicode.pm
 rename.PL
 examples/rename.pl

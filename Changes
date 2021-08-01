@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.29_02 Robin Narker 2021-08-01
+    Add File::Rename::Unicode to hide C<use feature>
+
 1.29_01 Robin Narker 2021-07-31
     Add -u to do utf8::upgrade and unicode_strings
 

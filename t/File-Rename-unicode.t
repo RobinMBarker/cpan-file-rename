@@ -7,8 +7,8 @@
 # change 'tests => 1' to 'tests => last_test_to_print';
 
 use Test::More;
-plan skip_all => "No feature unicode_strings", 1 if $] < 5.012;
-plan tests => 1;
+plan skip_all => "No feature unicode_strings", 3 if $] < 5.012;
+plan tests => 3;
 
 push @INC, qw(blib/script) if -d 'blib';
 unshift @INC, 't' if -d 't';
@@ -35,3 +35,7 @@ is_deeply( [ sort( listdir( $dir ) ) ], [qw(bg.txt)], 'rename - unicode' );
 # diag map length, listdir($dir);
 
 File::Path::rmtree($dir);
+
+require_ok 'File::Rename::Unicode';
+cmp_ok( $File::Rename::Unicode::VERSION, '<=', $File::Rename::VERSION);
+
