@@ -4,15 +4,13 @@
 # RMB 2021-08-01
 
 use Test::More;
-plan skip_all => 'Need perl v5.16.0 for \N', 2 if $] < 5.016;
+BEGIN {
+    plan skip_all => 'Need perl v5.16.0 for \N' if $] < 5.016;
+}
 plan tests => 2;
 
 require_ok('File::Rename');
 
-my $s = eval <<'SUB';       # hide \N from parser
-sub { s/\N{EN DASH}+/XXX/ }
-SUB
- 
 unshift @INC, 't' if -d 't';
 require 'testlib.pl';
 
@@ -31,8 +29,9 @@ SKIP: {
     our $warn;
     local $SIG{__WARN__} = sub { $warn .= $_[0] };
 
-    test_rename_files($s, $test); 
-    ok( (-e $xxx and !-e $test and $found), "rename with \\N{EN DASH}");
+    test_rename_files( sub { s/\N{EN DASH}+/XXX/ }, $test);
+    ok( (-e $xxx and !-e $test and $found),
+        "rename with \\N{EN DASH}");
     diag_rename();
 }
  

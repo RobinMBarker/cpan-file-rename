@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.29_04 Robin Narker 2021-08-02
+    Tests which should skip_all: BEGIN { plan skip_all => 
+
 1.29_03 Robin Narker 2021-08-01
     Fix tests which should skip
 
