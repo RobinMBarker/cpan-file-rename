@@ -37,5 +37,5 @@ is_deeply( [ sort( listdir( $dir ) ) ], [qw(bg.txt)], 'rename - unicode' );
 File::Path::rmtree($dir);
 
 require_ok 'File::Rename::Unicode';
-cmp_ok( $File::Rename::Unicode::VERSION, '<=', $File::Rename::VERSION);
+cmp_ok( eval $File::Rename::Unicode::VERSION, '<=', eval $File::Rename::VERSION);
 
