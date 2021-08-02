@@ -8,7 +8,8 @@
 
 use Test::More;
 BEGIN {
-    plan skip_all => "No feature unicode_strings" if $] < 5.012;
+    plan skip_all => "Need perl v5.12.0: no feature unicode_strings" 
+        if $] < 5.012;
 }
 plan tests => 3;
 

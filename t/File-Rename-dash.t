@@ -5,7 +5,8 @@
 
 use Test::More;
 BEGIN {
-    plan skip_all => 'Need perl v5.16.0 for \N' if $] < 5.016;
+    plan skip_all => 'Need perl v5.16.0: no \N{}'
+        if $] < 5.016;
 }
 plan tests => 2;
 
@@ -17,12 +18,13 @@ require 'testlib.pl';
 my $dir = do { require File::Temp; File::Temp::tempdir(); };
 chdir $dir or die;
 
-my $test = "A \x{2013} B.txt";  # en dash
+my $test = "A \x{2013} B.txt";  # EN DASH
 my $xxx = 'A XXX B.txt';
 create_file($test);
 
 SKIP: {
-    skip "Can't create filename with en-dash", 1 unless -e $test;
+    skip "Can't create filename with \\N{EN DASH}", 1
+        unless -e $test;
 
     our $found;
     our $print;
