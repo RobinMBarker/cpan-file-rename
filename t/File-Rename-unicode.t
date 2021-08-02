@@ -27,12 +27,11 @@ die $@ unless $require_ok;
 
 my $dir = tempdir();
 
-create(qq(b\x{A0}g.txt));
-my @files = listdir($dir);
+my @files = create(qq(b\x{A0}g.txt));
 
 SKIP: {
     skip "Can't create filename with NBSP", 1 unless @files;
-    main_argv( '-u', 's/\s//', File::Spec->catfile($dir,$files[0]));
+    main_argv( '-u', 's/\s//', @files);
     is_deeply( [ sort( listdir( $dir ) ) ], [qw(bg.txt)], 'rename - unicode' );
 }
 
