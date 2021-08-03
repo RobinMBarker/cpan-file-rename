@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.29_06 Robin Barker 2021-08-04
+    Document approach to unicode strings in README
+
 1.29_05 Robin Narker 2021-08-03
     Add encoding to --unicode
     Reworked C<create()> in testlib.pl:

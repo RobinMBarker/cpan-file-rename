@@ -50,10 +50,27 @@ Testing requires File::Temp and Test::More which are
 available with perl 5.6.0.  I have successfully installed
 those modules for perl 5.005_05 and tested this module.
 
-LIMITATIONS
+Testing on earlier versions of Perl is now only done
+on CPAN Testers.  The earlist Perl version which is
+known to work with recent versions of File::Rename is
+Perl version 5.8.9.
 
-File::Rename treats strings as filenames. The original code expected
-filenames to be ascii.  This module (and Perl itself) does not 
+UNICODE SUPPORT
+
+File::Rename is built round CORE::rename(), which expects 
+filenames as octet strings.  By default, File::Rename
+expects all filenames to be octet strings, with no special
+meanings for non-ascii octets.
+
+It is possible for the user-supplied code to treat the 
+filenames as Perl strings consisting of unicode characters,
+while CORE::readme() and other file tests still working on
+octet strings.  This is enabled with -u (--unicode).
+
+It is possible to specify the encoding of filenames, with: 
+--unicode encoding.  Filenames are decoded from octet 
+strings to unicode strings before applying the user code,
+and then the resulting string is encoded for CORE::rename.
 upgrade filenames to unicode (encoded as utf8) by default.
 
 COPYRIGHT AND LICENCE
