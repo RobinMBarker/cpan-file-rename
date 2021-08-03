@@ -1,6 +1,7 @@
 Revision history for Perl extension File::Rename.
 
 1.29_05 Robin Narker 2021-08-03
+    Add encoding to --unicode
     Reworked C<create()> in testlib.pl:
         removed unnessary C<die>
         simplified File-Rename-unicode.t

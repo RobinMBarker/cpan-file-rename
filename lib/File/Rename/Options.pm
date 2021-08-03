@@ -35,7 +35,7 @@ sub GetOptions {
                 $e .= ';';
                 push @expression, $e;
             },
-        '-u|uncode'    => \my $unicode,
+        '-u|unicode:s'  => \my $unicode,
       ) or return;
 
     my $options = {
@@ -47,7 +47,8 @@ sub GetOptions {
         show_help       => $help,
         show_manual     => $man,
         show_version    => $version,
-        unicode_strings => $unicode,
+        unicode_strings => defined $unicode,
+        encoding        => $unicode,
     };
     return $options if $no_code;
     return $options if $help or $man or $version;
@@ -61,6 +62,14 @@ sub GetOptions {
     }
     return $options;
 }
+
+sub bad_encoding {
+    my $options = shift;
+    my $encoding = $options->{encoding};
+    return unless $encoding;
+    return unless $encoding =~ /[^\s\w.-]/;
+    return 1
+} 
 
 1;
 __END__
@@ -83,6 +92,10 @@ File::Rename::Options - Option processing for File::Rename
 
 Call C<Getopt::Long::GetOptions()> with options for rename script,
 returning a HASH of options.
+
+=item C<bad_encoding($options)>
+
+Test if I<encoding> does not look like an encoding
 
 =back
 

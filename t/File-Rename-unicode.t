@@ -32,7 +32,7 @@ my @files = create(qq(b\x{A0}g.txt));
 
 SKIP: {
     skip "Can't create filename with NBSP", 1 unless @files;
-    main_argv( '-u', 's/\s//', @files);
+    main_argv( '-u', '-e', 's/\s//', @files);
     is_deeply( [ sort( listdir( $dir ) ) ], [qw(bg.txt)], 'rename - unicode' );
 }
 
