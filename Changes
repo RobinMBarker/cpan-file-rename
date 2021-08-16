@@ -1,7 +1,10 @@
 Revision history for Perl extension File::Rename.
 
-1.29_06 Robin Barker 2021-08-04
-    Document approach to unicode strings in README
+1.30    Robin Barker 2021-08-16
+    Unicode support: --unicode and File::Rename::Unicode
+
+1.29_06 Robin Barker 2021-08-04 - not released
+    Documented approach to unicode strings in README
 
 1.29_05 Robin Narker 2021-08-03
     Add encoding to --unicode

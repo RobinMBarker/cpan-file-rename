@@ -7,7 +7,7 @@ use warnings;
 
 use Encode qw(encode decode);
 
-our $VERSION = '1.0';
+our $VERSION = '1.30';
 
 sub code {
     my $code = shift;

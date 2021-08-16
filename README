@@ -1,9 +1,9 @@
-File-Rename version 1.20
+File-Rename version 1.30
 ========================
 
 File::Rename provides an implementation of Larry Wall's eg/rename
-command.  All I have done is add some error checking and (more recently)
-add the File/Rename.pm module.
+command.  All I have done is add some error checking and 
+add the File/Rename.pm module.  More options have been added.
 
 An earlier version of the script is out in the Internet and is included
 with some linuxes, and the original eg/rename is not included in the
@@ -18,8 +18,10 @@ has similar options to the revised script.
 For Windows, the script is called file-rename to avoid clashes with
 existing rename command.
 
-In 1.00, File::Require::Options is a separate module, 
+In 1.00, File::Rename::Options is a separate module, 
 and is not made visible by C<require File::Rename>. 
+
+In 1.30, the File::Rename::Unicode module was added.
 
 INSTALLATION
 
