@@ -3,10 +3,12 @@ PACKAGING
 This file is not part of the distribution.
 
 Problems
+=========
 	dmake	cannot do gzip
 	Build	rewrites ./MANIFEST
 
 Solution
+========
 	perl Makefile.PL
 	dmake test
 	dmake disttest
@@ -19,4 +21,15 @@ Solution
 The source file is now
 	./File-Rename-1.xx/File-Rename-1.xx.tar.gz
 
+New Solution
+============
+Use gmake
+Use bin/gzip
 
+	perl Makefile.PL
+	gmake test
+	gmake disttest
+	gmake dist COMPRESS='perl -w bin/gzip'
+
+The source file is now
+	./File-Rename-1.xx.tar.gz
