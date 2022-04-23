@@ -1,5 +1,8 @@
 Revision history for Perl extension File::Rename.
 
+1.30_03 Robin Barker 2022-04-23
+    Add explicit 'cygwin' in test lib and script
+
 1.30_02 Neil Bowers 2021-09-05
     Add LICENCE=>perl to Makefile.PL
 
