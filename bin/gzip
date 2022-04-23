@@ -5,9 +5,9 @@ use IO::Compress::Gzip qw(gzip $GzipError);
 for (@ARGV) { 
     if ( /^-/ ) { warn "$_ ignored" }
     else {
-	my $gz = "$_.gz";
-	unlink $gz;
-	gzip $_, $gz or die "gzip $_ : $GzipError";
-	unlink or warn "unlink $_: $!";
+        my $gz = "$_.gz";
+        unlink $gz;
+        gzip $_, $gz or die "gzip $_ : $GzipError";
+        unlink or warn "unlink $_: $!";
     }
 }
