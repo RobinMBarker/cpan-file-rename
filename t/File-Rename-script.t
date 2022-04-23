@@ -15,6 +15,7 @@ my $script = script_name();
 my $require_ok =  eval { require($script) };
 ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
+diag $INC{$script};
 
 SKIP: {
     skip "script may be in blib/bin", 1 if $] < 5.008009; 
