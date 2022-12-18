@@ -4,12 +4,16 @@ use File::Spec;
 my $script = File::Spec->catfile( 'script',
 		Module::Build->os_type eq 'Windows'  
 			? 'file-rename' : 'rename' );
+my $unsafe = File::Spec->catfile( 'script',
+                                'unsafe-rename');
 
 Module::Build -> new (
 	license		=> 'perl',	
-	script_files	=> [ $script ],
+	script_files	=> [ $script, $unsafe ],
 	module_name	=> 'File::Rename',
-	PL_files	=> { 'rename.PL' => $script },
+	PL_files	=> { 'rename.PL' => $script,
+                     'unsafe.PL' => $unsafe, 
+                  },
 	#   create_makefile_pl	=> 'traditional'
 	requires	=> {
 		'Getopt::Long'	=> 0,
