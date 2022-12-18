@@ -6,13 +6,16 @@ BEGIN { eval { require warnings; warnings->import } }
 use Getopt::Long ();
 
 use vars qw($VERSION);
-$VERSION = '1.10';
+$VERSION = '1.90';
 
-eval{ Getopt::Long::Configure qw(
+my @config = qw(
       posix_default
       no_ignore_case
-      no_require_order
-    ); 1 } or do { require Carp; Carp::carp($@) };
+);
+our $UNSAFE;
+push @config, q(no_require_order) if $UNSAFE;
+eval{ Getopt::Long::Configure(@config); 1; }
+    or do { require Carp; Carp::carp($@) };
 
 sub GetOptions {
     my ($no_code) = @_;
