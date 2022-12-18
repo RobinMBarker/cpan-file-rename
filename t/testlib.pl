@@ -133,4 +133,6 @@ sub script_name {
     return +(is_windows() ? 'file-rename' : 'rename');
 }
 
+sub unsafe_script_name { return 'unsafe-rename'; }
+
 1;
