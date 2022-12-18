@@ -3,14 +3,23 @@ use File::Basename qw(dirname);
 use File::Path qw(mkpath);
 
 my $file = shift;
+my $unsafe = shift;
 unless( -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
+my $has_warnings = eval { require warnings; };
+
 open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 
-print OUT "#!perl -w\n";
-print OUT while <DATA>;
+print OUT "#!perl -w\n" unless $has_warnings;
+print OUT "use strict;\n";
+print OUT "use warnings;\n" if $has_warnings;
+print OUT "local \$File::Rename::Options::UNSAFE = 1;\n" if $unsafe;
+
+print OUT rest_of_script();
 close OUT or die $!;
 exit;
-__END__
+
+sub rest_of_script { <<'REST_OF_SCRIPT'; }
+
 # $Revision$$Date$
 # Robin's RCS header:
 # RCSfile: rename.PL,v Revision: 1.3   Date: 2006/05/25 09:20:32 
@@ -35,7 +44,6 @@ __END__
 # Initial revision
 #
 
-use strict;
 require File::Rename;
 require File::Rename::Options;
 use Pod::Usage;
@@ -218,3 +226,4 @@ so had to be used with care.
 
 =cut
 
+REST_OF_SCRIPT

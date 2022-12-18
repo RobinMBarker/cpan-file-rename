@@ -10,6 +10,8 @@ my $is_win = ( $has_os ? Perl::OSType::is_os_type('Windows')
 		 	: $INC{'ExtUtils/MM_Win32.pm'} );
 my $script = File::Spec->catfile( 'script',
 			$is_win ? 'file-rename' : 'rename' );
+my $unsafe = File::Spec->catfile( 'script',
+		                        'unsafe-rename');
 
 WriteMakefile(
           NAME		=> 'File::Rename',
@@ -20,8 +22,11 @@ WriteMakefile(
 		'File::Temp'	=> 0,	# for testing
 		'Test::More'	=> 0,	# for testing(!)
 	  },
-          EXE_FILES	=> [ $script ],
-	  PL_FILES	=> { 'rename.PL' => $script },
+          EXE_FILES	=> [ $script, $unsafe ],
+	  PL_FILES	=> { 'rename.PL' => $script, 
+                     'unsafe.PL' => $unsafe,
+                 },
+      DEPEND =>     { $unsafe => 'rename.PL' },
 	  ABSTRACT_FROM	=> 'lib/File/Rename.pm',
 					# retrieve abstract from module
 	  AUTHOR     	=> 'Robin Barker <RMBarker@cpan.org>',
