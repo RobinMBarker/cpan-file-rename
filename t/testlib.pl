@@ -111,8 +111,9 @@ sub diag_rename {
 sub options {
     local @ARGV = @_;
     my $opt = do {
-	    require File::Rename::Options; 
-	    File::Rename::Options::GetOptions(1);
+        require File::Rename::Options;
+        File::Rename::Options->import;
+        File::Rename::Options::GetOptions(1);
     };
     die "Bad options '@_'" unless $opt;
     die "Not options '@ARGV'" if @ARGV;
