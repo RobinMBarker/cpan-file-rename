@@ -93,22 +93,24 @@ via standard input.
 For example, to rename all files matching C<*.bak> to strip the extension,
 you might say
 
-	rename 's/\.bak$//' *.bak
+	rename -- 's/\.bak$//' *.bak
 
 To translate uppercase names to lower, you'd use
 
-	rename 'y/A-Z/a-z/' *
+	rename 'y/A-Z/a-z/' ./*
+
+Examples rewritten to avoid globs which could inject options.
 
 =head2 More examples (2020)
 
 You can also use rename to move files between directories, possibly at
 the same time as making other changes (but see B<--filename>)
 
-	rename 'y/A-Z/a-z/;s/^/my_new_dir\//' *.*
+	rename 'y/A-Z/a-z/;s/^/my_new_dir\//' ./*.*
 
 You can also write the statements separately (see B<-e>/B<-E>)
 
-	rename -E 'y/A-Z/a-z/' -E 's/^/my_new_dir\//' *.*
+	rename -E 'y/A-Z/a-z/' -E 's/^/my_new_dir\//' -- *.*
 
 =head1 OPTIONS
 
