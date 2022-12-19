@@ -12,40 +12,16 @@ open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 print OUT "#!perl -w\n" unless $has_warnings;
 print OUT "use strict;\n";
 print OUT "use warnings;\n" if $has_warnings;
-print OUT "local \$File::Rename::Options::UNSAFE = 1;\n" if $unsafe;
+print OUT "use File::Rename ();\n";
+print OUT "use File::Rename::Options";
+print OUT " qw(no_require_order)" if $unsafe;
+print OUT ";\n";
 
 print OUT rest_of_script();
 close OUT or die $!;
 exit;
 
 sub rest_of_script { <<'REST_OF_SCRIPT'; }
-
-# $Revision$$Date$
-# Robin's RCS header:
-# RCSfile: rename.PL,v Revision: 1.3   Date: 2006/05/25 09:20:32 
-# Larry's RCS header:
-#  RCSfile: rename,v   Revision: 4.1   Date: 92/08/07 17:20:30 
-#
-#  Log: rename,v 
-# Revision 1.5  1998/12/18 16:16:31  rmb1
-# moved to perl/source
-# changed man documentation to POD
-#
-# Revision 1.4  1997/02/27  17:19:26  rmb1
-# corrected usage string
-#
-# Revision 1.3  1997/02/27  16:39:07  rmb1
-# added -v
-#
-# Revision 1.2  1997/02/27  16:15:40  rmb1
-# *** empty log message ***
-#
-# Revision 1.1  1997/02/27  15:48:51  rmb1
-# Initial revision
-#
-
-require File::Rename;
-require File::Rename::Options;
 use Pod::Usage;
 
 main() unless caller;
