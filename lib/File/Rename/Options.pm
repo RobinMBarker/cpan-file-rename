@@ -10,12 +10,12 @@ $VERSION = '1.90';
 
 sub import {
     my $pack = shift;
-   my @config = qw(
+    my @config = qw(
       posix_default
       no_ignore_case
-)  ;
-   push @config, @_;
-   eval{ Getopt::Long::Configure(@config); 1; }
+    );
+    push @config, @_;
+    eval{ Getopt::Long::Configure(@config); 1; }
         or do { require Carp; Carp::carp($@) };
 }
 
@@ -89,6 +89,8 @@ File::Rename::Options - Option processing for File::Rename
     my $options = File::Rename::Options::GetOptions()
         or pod2usage;
 
+    use File::Rename::Options qw(no_require_order);
+
 =head1 DESCRIPTION
 
 =over 4
@@ -128,7 +130,7 @@ Returns C<undef> when there is an error in the options.
 
 =head1 COPYRIGHT AND LICENSE
 
-Copyright (C) 2018 by Robin Barker
+Copyright (C) 2018, 2022 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
 it under the same terms as Perl itself, either Perl version 5.8 or,
