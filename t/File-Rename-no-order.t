@@ -6,12 +6,16 @@
 
 # change 'tests => 1' to 'tests => last_test_to_print';
 
-use Test::More tests => 2;
+use Test::More;
+
 push @INC, qw(blib/script blib/bin) if -d 'blib';
 unshift @INC, 't' if -d 't';
 require 'testlib.pl';
 
 my $script = unsafe_script_name();
+plan skip_all => "Build does not make $script" if -e './Build';
+plan tests => 2;
+
 my $require_ok =  eval { require($script) };
 ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
