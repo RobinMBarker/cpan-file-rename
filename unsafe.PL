@@ -10,7 +10,7 @@ open IN, '<', $from or die "$0 can't open $from: $!\n";
 open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 
 while( <IN> ) {
-    s/\#\s+REQUIRE_ORDER\b/qw(no_require_order)/;
+    s/;\s+\#\s+REQUIRE_ORDER\b/ qw(no_require_order);/;
     print OUT;
 }
 

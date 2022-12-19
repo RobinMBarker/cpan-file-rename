@@ -18,9 +18,7 @@ exit;
 
 __DATA__
 use File::Rename ();
-use File::Rename::Options
-    # REQUIRE_ORDER
-;
+use File::Rename::Options;  # REQUIRE_ORDER
 use Pod::Usage;
 
 main() unless caller;
