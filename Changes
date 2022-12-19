@@ -1,5 +1,10 @@
 Revision history for Perl extension File::Rename.
 
+1.90_1  Robin Barker 2022-12-19
+    require_order in script
+    New script unsafe-rename with no_require_order
+    Rewrite examples to mark start of non-options
+
 1.31    Robin Barker 2022-05-07
     Add explicit LICENCE field
     Fix tests for perl 5.8.* and cygwin
