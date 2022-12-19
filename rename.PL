@@ -3,7 +3,6 @@ use File::Basename qw(dirname);
 use File::Path qw(mkpath);
 
 my $file = shift;
-my $unsafe = shift;
 unless( -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
 my $has_warnings = eval { require warnings; };
 
@@ -12,16 +11,16 @@ open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 print OUT "#!perl -w\n" unless $has_warnings;
 print OUT "use strict;\n";
 print OUT "use warnings;\n" if $has_warnings;
-print OUT "use File::Rename ();\n";
-print OUT "use File::Rename::Options";
-print OUT " qw(no_require_order)" if $unsafe;
-print OUT ";\n";
 
-print OUT rest_of_script();
+print OUT while <DATA>;
 close OUT or die $!;
 exit;
 
-sub rest_of_script { <<'REST_OF_SCRIPT'; }
+__DATA__
+use File::Rename ();
+use File::Rename::Options
+    # REQUIRE_ORDER
+;
 use Pod::Usage;
 
 main() unless caller;
@@ -202,4 +201,3 @@ so had to be used with care.
 
 =cut
 
-REST_OF_SCRIPT

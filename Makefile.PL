@@ -24,9 +24,8 @@ WriteMakefile(
 	  },
           EXE_FILES	=> [ $script, $unsafe ],
 	  PL_FILES	=> { 'rename.PL' => $script, 
-                     'unsafe.PL' => $unsafe,
+                     'unsafe.PL' => {$unsafe => $script},
                  },
-      DEPEND =>     { $unsafe => 'rename.PL' },
 	  ABSTRACT_FROM	=> 'lib/File/Rename.pm',
 					# retrieve abstract from module
 	  AUTHOR     	=> 'Robin Barker <RMBarker@cpan.org>',
