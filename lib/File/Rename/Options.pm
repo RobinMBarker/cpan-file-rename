@@ -5,8 +5,8 @@ BEGIN { eval { require warnings; warnings->import } }
 
 use Getopt::Long ();
 
-use vars qw($VERSION $IMPORTED);
-$VERSION = '1.90';
+our $VERSION = '1.90';
+our $IMPORTED;
 
 sub import {
     my $pack = shift;
