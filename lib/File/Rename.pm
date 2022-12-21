@@ -4,14 +4,16 @@ use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
 our @EXPORT_OK = qw( rename );
-our $VERSION = '1.90_2'2';
+our $VERSION = '1.90_2';
 
 sub import {
     require Exporter;
     our @ISA = qw(Exporter);
-    my( $pack ) = @_;
-    $pack->export_to_level(1, @_);
+    my( $pack, @args ) = @_;
+    my @config = _config(\@args);
+    $pack->export_to_level(1, $pack, @args);
     require File::Rename::Options;
+    File::Rename::Options->import(@config);
 }
 
 sub rename_files {
@@ -126,7 +128,21 @@ sub _default {
     $$ref = { verbose => $verbose }
 }
 
-1;
+sub _config {
+    my $args = shift;
+    my $i = 0;
+    my $argc = scalar @$args;
+    while ($i < $argc) {
+        if ($args->[$i] eq ':config' ) {
+            my(undef, @config) = splice @$args, $i, $argc - $i;
+            return @config;
+        }
+        $i++
+    }
+    return;
+}   
+    
+ 1;
 
 __END__
 
