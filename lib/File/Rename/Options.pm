@@ -5,11 +5,15 @@ BEGIN { eval { require warnings; warnings->import } }
 
 use Getopt::Long ();
 
-use vars qw($VERSION);
+use vars qw($VERSION $IMPORTED);
 $VERSION = '1.90';
 
 sub import {
     my $pack = shift;
+    if( $IMPORTED++ ) { 
+        require Carp;
+        Carp::cluck("$pack->import() called twice");
+    }
     my @config = qw(
       posix_default
       no_ignore_case
