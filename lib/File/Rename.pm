@@ -3,17 +3,18 @@ package File::Rename;
 use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
+require Exporter;
+our @ISA = qw(Exporter);
 our @EXPORT_OK = qw( rename );
+
 our $VERSION = '1.90_2';
 
 sub import {
-    require Exporter;
-    our @ISA = qw(Exporter);
-    my( $pack, @args ) = @_;
-    my @config = _config(\@args);
-    $pack->export_to_level(1, $pack, @args);
+    my $pack = shift;
+    my($args, $config) = &_config;  # sees @_
+    $pack->export_to_level(1, $pack, @$args);
     require File::Rename::Options;
-    File::Rename::Options->import(@config);
+    File::Rename::Options->import(@$config);
 }
 
 sub rename_files {
@@ -129,20 +130,21 @@ sub _default {
 }
 
 sub _config {
-    my $args = shift;
-    my $i = 0;
-    my $argc = scalar @$args;
-    while ($i < $argc) {
-        if ($args->[$i] eq ':config' ) {
-            my(undef, @config) = splice @$args, $i, $argc - $i;
-            return @config;
+    # copied from GetOpt::Long::import
+    my @syms = ();              # symbols to import
+    my @config = ();            # configuration
+    my $dest = \@syms;          # symbols first
+    for ( @_ ) {
+        if ( $_ eq ':config' ) {
+            $dest = \@config;   # config next
+            next;
         }
-        $i++
+        push(@$dest, $_);       # push
     }
-    return;
-}   
+    return (\@syms, \@config);
+}
     
- 1;
+1;
 
 __END__
 
