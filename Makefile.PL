@@ -32,4 +32,5 @@ WriteMakefile(
       LICENSE       => 'perl',
 
 	  NORECURS	=> 1,
+      test => { RECURSIVE_TEST_FILES => 1 },
 );
