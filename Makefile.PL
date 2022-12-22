@@ -25,7 +25,7 @@ WriteMakefile(
 		'File::Temp'	=> 0,	# for testing
 		'Test::More'	=> 0,	# for testing(!)
 	  },
-          EXE_FILES	=> [ $script, $unsafe ],
+      EXE_FILES	=> [ $script, $unsafe ],
 	  PL_FILES	=> { 'rename.PL' => $script,
                     # see comment about ExtUtils::MakeMaker above 
                      'unsafe.PL' => {$unsafe => $script},
