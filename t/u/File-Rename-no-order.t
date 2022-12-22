@@ -16,7 +16,6 @@ my $script = unsafe_script_name();
 my $require_ok =  eval { require($script) };
 ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
-diag $INC{$script};
 
 #########################
 
