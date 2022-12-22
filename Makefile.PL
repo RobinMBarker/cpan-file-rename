@@ -2,7 +2,10 @@
 # output from Module::Build::Compat version 0.03
 use strict;
 use File::Spec;
-use ExtUtils::MakeMaker 6.31;
+use ExtUtils::MakeMaker 7.36;
+# ExtUtils::MakeMaker
+# if an output file depends on extra input files beside the 
+# script itself, a hash ref can be used in version 7.36 and above
 
 my $has_os = eval { require Perl::OSType; };
 warn "No Perl::OSType\n" unless ($has_os or $] < 5.014);
@@ -23,7 +26,8 @@ WriteMakefile(
 		'Test::More'	=> 0,	# for testing(!)
 	  },
           EXE_FILES	=> [ $script, $unsafe ],
-	  PL_FILES	=> { 'rename.PL' => $script, 
+	  PL_FILES	=> { 'rename.PL' => $script,
+                    # see comment about ExtUtils::MakeMaker above 
                      'unsafe.PL' => {$unsafe => $script},
                  },
 	  ABSTRACT_FROM	=> 'lib/File/Rename.pm',
