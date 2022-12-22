@@ -1,5 +1,9 @@
 Revision history for Perl extension File::Rename.
 
+1.90_3  Robin Barker 2022-12-22
+    Increase required version of ExtUtils::MakeMaker
+    Add test for unsafe script
+
 1.90_2  Robin Barker 2022-12-20
     Add :config to use File:Rename, to mimic GetOpt::Long
     Fix cygwin tests - cygwin is not Windows
