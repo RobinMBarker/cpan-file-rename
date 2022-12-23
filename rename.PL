@@ -105,7 +105,7 @@ Examples rewritten to avoid globs which could inject options.
 You can also use rename to move files between directories, possibly at
 the same time as making other changes (but see B<--filename>)
 
-	rename 'y/A-Z/a-z/;s/^\./my_new_dir/' ./*.*
+	rename 'y/A-Z/a-z/;s/^/my_new_dir\//' ./*.*
 
 You can also write the statements separately (see B<-e>/B<-E>)
 
