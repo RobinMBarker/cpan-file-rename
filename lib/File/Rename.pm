@@ -7,7 +7,7 @@ require Exporter;
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw( rename );
 
-our $VERSION = '1.90_3';
+our $VERSION = '1.90_4';
 
 sub import {
     my $pack = shift;

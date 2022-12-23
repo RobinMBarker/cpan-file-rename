@@ -1,6 +1,5 @@
 Changes
 CONTRIBUTING
-Build.PL
 Makefile.PL
 MANIFEST
 README
@@ -34,3 +33,5 @@ lib/File/Rename/Unicode.pm
 rename.PL
 unsafe.PL
 examples/rename.pl
+META.yml
+META.json
