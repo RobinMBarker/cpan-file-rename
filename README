@@ -1,4 +1,4 @@
-File-Rename version 2.00
+File-Rename version 1.99
 ========================
 
 File::Rename provides an implementation of Larry Wall's eg/rename
@@ -23,12 +23,13 @@ and is not made visible by C<require File::Rename>.
 
 In 1.30, the File::Rename::Unicode module was added.
 
-In 2.00, the behaviour of requiring options to appear before code or
+In 1.99, the behaviour of requiring options to appear before code or
 files was reintroduced - this requirement was dropped in version 0.30.
 
 The 'no_require_order' functionality is regarded as unsafe but is 
 available in the script unsafe-rename.
 
+Build.PL does not build unsafe-rename, and will be removed from 2.00
  
 INSTALLATION
 
