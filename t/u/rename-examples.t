@@ -69,7 +69,7 @@ for ( @examples ) {
     chdir $dir or die $!;
     mkdir 'my_new_dir' or die $!;
 
-    if ( $args[-1] =~ /\A\*/ ) {
+    if ( $args[-1] =~ /\*/ ) {
 	my @glob = glob(pop @args);
 	push @args, @glob;
     }
