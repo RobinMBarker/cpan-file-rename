@@ -33,5 +33,3 @@ lib/File/Rename/Unicode.pm
 rename.PL
 unsafe.PL
 examples/rename.pl
-META.yml
-META.json
