@@ -17,6 +17,7 @@
 ^File-Rename-\d+\.\d+(_\d+)?/
 ^temp\d+/
 ^PACKAGING$
+^Build\.PL$
 ^t/manifest\.t$
 ^t/pod\b.*\.t$
 ^bin/gzip
