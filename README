@@ -1,4 +1,4 @@
-File-Rename version 1.99
+File-Rename version 2.00
 ========================
 
 **** INCOMPATIBLE CHANGES IN THIS VERSION ****
@@ -6,7 +6,7 @@ File-Rename version 1.99
 * rename script requires options to appear before code/files
 * new script 'unsafe-rename' allows options and other arguments
     to be mixed
-* Build.PL does not build the new 'unsafe-rename' 
+* Build.PL has been removed - not build the new 'unsafe-rename' 
 
 RENAME COMMAND
 
@@ -40,7 +40,7 @@ files was reintroduced - this requirement was dropped in version 0.30.
 The 'no_require_order' functionality is regarded as unsafe but is 
 available in the script unsafe-rename.
 
-Build.PL does not build unsafe-rename, and will be removed from 2.00
+In 2.00, Build.PL does not build unsafe-rename, and was removed 
  
 INSTALLATION
 
@@ -51,14 +51,6 @@ To install this module type the following:
    make test
    make install
 
-or if you have Module::Build (but this does not create unsafe-rename)
-
-   perl Build.PL
-   perl Build
-   perl Build test
-   perl Build install
-
-    
 DEPENDENCIES
 
 This module requires these other modules and libraries:
