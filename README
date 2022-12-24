@@ -1,6 +1,15 @@
 File-Rename version 1.99
 ========================
 
+**** INCOMPATIBLE CHANGES IN THIS VERSION ****
+
+* rename script requires options to appear before code/files
+* new script 'unsafe-rename' allows options and other arguments
+    to be mixed
+* Build.PL does not build the new 'unsafe-rename' 
+
+RENAME COMMAND
+
 File::Rename provides an implementation of Larry Wall's eg/rename
 command.  All I have done is add some error checking and 
 add the File/Rename.pm module.  More options have been added.
@@ -17,6 +26,8 @@ has similar options to the revised script.
 
 For Windows, the script is called file-rename to avoid clashes with
 existing rename command.
+
+RECENT CHANGES
 
 In 1.00, File::Rename::Options is a separate module, 
 and is not made visible by C<require File::Rename>. 
