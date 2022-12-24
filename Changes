@@ -1,5 +1,9 @@
 Revision history for Perl extension File::Rename.
 
+1.90_5  Robin Barker 2022-12-24
+    Add back Build.PL for 1.99 - to be removed for 2.00
+    README and POD for 1.99
+
 1.90_4  Robin Barker 2022-12-23
     Remove Build.PL - so testers build and test unsafe-rename
     More globbing in rename-examples.t
