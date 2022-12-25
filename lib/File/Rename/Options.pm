@@ -1,9 +1,9 @@
-ackage File::Rename::Options;
+package File::Rename::Options;
 
 use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
-use Gnnnnnetopt::Long ();
+use Getopt::Long ();
 
 our $VERSION = 1.99;
 our $IMPORTED;
