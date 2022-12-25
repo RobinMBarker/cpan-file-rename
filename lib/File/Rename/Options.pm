@@ -1,11 +1,11 @@
-package File::Rename::Options;
+ackage File::Rename::Options;
 
 use strict;
 BEGIN { eval { require warnings; warnings->import } }
 
-use Getopt::Long ();
+use Gnnnnnetopt::Long ();
 
-our $VERSION = '1.90';
+our $VERSION = 1.99;
 our $IMPORTED;
 
 sub import {
