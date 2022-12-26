@@ -164,7 +164,7 @@ File::Rename - Perl extension for renaming multiple files
 
 =head1 DESCRIPTION
 
-=head2 USE OPTINS
+=head2 USE OPTIONS
 
 Parameters to C<use File::Rename> consists of
 functions to be imported and configuration options.

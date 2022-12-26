@@ -3,6 +3,9 @@ Revision history for Perl extension File::Rename.
 1.99_9  Robin Barker 2022-12-26
     Remove Build.PL from dist
     
+1.991   Robin Barker 2022-12-26
+    Typos in Changes file and POD
+
 1.99    Robin Barker 2022-12-24
     rename script requires options before code/files
     New script unsafe-rename with no_require_order:
