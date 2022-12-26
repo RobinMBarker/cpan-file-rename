@@ -5,7 +5,7 @@ BEGIN { eval { require warnings; warnings->import } }
 
 use Getopt::Long ();
 
-our $VERSION = '1.99';
+our $VERSION = 1.99;
 our $IMPORTED;
 
 sub import {
