@@ -6,7 +6,7 @@ File-Rename version 2.00
 * rename script requires options to appear before code/files
 * new script 'unsafe-rename' allows options and other arguments
     to be mixed
-* Build.PL has been removed - not build the new 'unsafe-rename' 
+* Build.PL has been removed - it did not build 'unsafe-rename' 
 
 RENAME COMMAND
 
