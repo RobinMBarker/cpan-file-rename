@@ -7,7 +7,7 @@ require Exporter;
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw( rename );
 
-our $VERSION = '1.99';
+our $VERSION = '1.991';
 
 sub import {
     my $pack = shift;
@@ -164,7 +164,7 @@ File::Rename - Perl extension for renaming multiple files
 
 =head1 DESCRIPTION
 
-=head2 USE OPTINS
+=head2 USE OPTIONS
 
 Parameters to C<use File::Rename> consists of
 functions to be imported and configuration options.
