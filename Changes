@@ -1,6 +1,5 @@
 Revision history for Perl extension File::Rename.
 
-
 1.991   Robin Barker 2022-12-27
     Add required ExtUtils::MakeMaker version to 
         BUILD_REQUIRES and CONFIGURE_REQUIRES
@@ -23,7 +22,7 @@ Revision history for Perl extension File::Rename.
     Remove Build.PL - so testers build and test unsafe-rename
     More globbing in rename-examples.t
     Test for warnings in rename-examples.t
- 
+
 1.90_3  Robin Barker 2022-12-22
     Increase required version of ExtUtils::MakeMaker
     Add test for unsafe script

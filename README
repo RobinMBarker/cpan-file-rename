@@ -61,7 +61,6 @@ or if you have Module::Build (but this does not create unsafe-rename)
    perl Build test
    perl Build install
 
-    
 DEPENDENCIES
 
 This module requires these other modules and libraries:
