@@ -24,9 +24,9 @@ WriteMakefile(
           PREREQ_PM     => {
             'Getopt::Long'  => 0,   # recommend 2.24 for posix_default
           },
-          BUILD_REQUIRES    => $EUMM_REQUIRES,
-         CONFIGURE_REQUIRES => $EUMM_REQUIRES,
-         TEST_REQUIRES => {
+          BUILD_REQUIRES        => $EUMM_REQUIRES,
+          CONFIGURE_REQUIRES    => $EUMM_REQUIRES,
+          TEST_REQUIRES => {
             'File::Temp'    => 0,   # for testing
             'Test::More'    => 0,   # for testing(!)
           },
