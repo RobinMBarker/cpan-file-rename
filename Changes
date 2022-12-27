@@ -1,10 +1,10 @@
 Revision history for Perl extension File::Rename.
 
-1.991   Robin Barker 2022-12-26
-    Typos in Changes file and POD
+1.99fix Robin Barker 2022-12-26 - not released
+    Fix typos in 1.99 POD and Changes file 
 
 1.99    Robin Barker 2022-12-24
-    rename script requires options before code/files
+    rena:me script requires options before code/files
     New script unsafe-rename with no_require_order:
         to recover the old behavior of the rename script
 
