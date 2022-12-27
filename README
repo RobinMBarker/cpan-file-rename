@@ -1,5 +1,5 @@
-File-Rename version 1.99
-========================
+File-Rename version 1.991
+=========================
 
 **** INCOMPATIBLE CHANGES IN THIS VERSION ****
 
@@ -41,7 +41,10 @@ The 'no_require_order' functionality is regarded as unsafe but is
 available in the script unsafe-rename.
 
 Build.PL does not build unsafe-rename, and will be removed from 2.00
- 
+
+In 1,991, added META data ExtUtils::MakeMaker => 7.36 
+to BUILD_REQUIRES and CONFIGURE_REQUIRES
+
 INSTALLATION
 
 To install this module type the following:

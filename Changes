@@ -1,10 +1,17 @@
 Revision history for Perl extension File::Rename.
 
-1.99fix Robin Barker 2022-12-26 - not released
+
+1.991   Robin Barker 2022-12-27
+    Add required ExtUtils::MakeMaker version to 
+        BUILD_REQUIRES and CONFIGURE_REQUIRES
+
+    Separate out TEST_REQUIRES from PREREQ_PM
+
     Fix typos in 1.99 POD and Changes file 
 
 1.99    Robin Barker 2022-12-24
-    rena:me script requires options before code/files
+    rename script requires options before code/files
+
     New script unsafe-rename with no_require_order:
         to recover the old behavior of the rename script
 
