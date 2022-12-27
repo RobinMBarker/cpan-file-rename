@@ -8,8 +8,9 @@ my $has_warnings = eval { require warnings; };
 
 open OUT, '>'. $file or die "$0 can't open $file: $!\n";
 
-print OUT "#!perl -w\n" unless $has_warnings;
-print OUT "use strict;\n";
+print OUT "#!perl";
+print OUT           " -w" unless $has_warnings;
+print OUT "\nuse strict;\n";
 print OUT "use warnings;\n" if $has_warnings;
 
 print OUT while <DATA>;

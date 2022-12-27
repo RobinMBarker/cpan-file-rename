@@ -1,7 +1,11 @@
 Revision history for Perl extension File::Rename.
 
-1.99_9  Robin Barker 2022-12-27
+1.99_9  Robin Barker 2022-12-28
     Remove Build.PL from dist
+
+1.992   Robin Barker 2022-12-27
+    Reinstate shebang line
+    https://rt.cpan.org/Ticket/Display.html?id=145711
 
 1.991   Robin Barker 2022-12-27
     Add required ExtUtils::MakeMaker version to 
