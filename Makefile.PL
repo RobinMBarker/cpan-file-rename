@@ -3,6 +3,7 @@
 use strict;
 use File::Spec;
 use ExtUtils::MakeMaker 7.36;
+my $EUMM_REQUIRES = { 'ExtUtils::MakeMaker' => 7.36 };
 # ExtUtils::MakeMaker
 # if an output file depends on extra input files beside the 
 # script itself, a hash ref can be used in version 7.36 and above
@@ -22,6 +23,10 @@ WriteMakefile(
           INSTALLDIRS   => 'site',
           PREREQ_PM     => {
             'Getopt::Long'  => 0,   # recommend 2.24 for posix_default
+          },
+          BUILD_REQUIRES    => $EUMM_REQUIRES,
+         CONFIGURE_REQUIRES => $EUMM_REQUIRES,
+         TEST_REQUIRES => {
             'File::Temp'    => 0,   # for testing
             'Test::More'    => 0,   # for testing(!)
           },

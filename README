@@ -40,8 +40,11 @@ files was reintroduced - this requirement was dropped in version 0.30.
 The 'no_require_order' functionality is regarded as unsafe but is 
 available in the script unsafe-rename.
 
+In 1,991, added META data ExtUtils::MakeMaker => 7.36 
+to BUILD_REQUIRES and CONFIGURE_REQUIRES
+
 In 2.00, Build.PL does not build unsafe-rename, and was removed 
- 
+
 INSTALLATION
 
 To install this module type the following:

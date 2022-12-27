@@ -2,11 +2,18 @@ Revision history for Perl extension File::Rename.
 
 1.99_9  Robin Barker 2022-12-27
     Remove Build.PL from dist
-    
+
+1.991   Robin Barker 2022-12-27
+    Add required ExtUtils::MakeMaker version to 
+        BUILD_REQUIRES and CONFIGURE_REQUIRES
+
+    Separate out TEST_REQUIRES from PREREQ_PM
+
     Fix typos in 1.99 POD and Changes file 
 
 1.99    Robin Barker 2022-12-24
     rename script requires options before code/files
+
     New script unsafe-rename with no_require_order:
         to recover the old behavior of the rename script
 
