@@ -1,7 +1,9 @@
 Revision history for Perl extension File::Rename.
 
 1.99_9  Robin Barker 2022-12-28
-    Remove Build.PL from dist
+    Remove Build.PL from distribution
+
+    Set MIN_PERL_VERSION in Makefile.PL
 
 1.992   Robin Barker 2022-12-27
     Reinstate shebang line
@@ -47,7 +49,7 @@ Revision history for Perl extension File::Rename.
 1.31    Robin Barker 2022-05-07
     Add explicit LICENCE field
     Fix tests for perl 5.8.* and cygwin
-    
+
 1.30_03 Robin Barker 2022-04-23
     Add explicit 'cygwin' in test lib and script
 
