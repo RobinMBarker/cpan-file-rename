@@ -9,27 +9,15 @@ Problems
 
 Solution
 ========
-	perl Makefile.PL
-	dmake test
-	dmake disttest
-	dmake distdir
-	cd File-Rename-1.xx
-	perl Build.PL
-	perl Build dist
-	cd ..
-
-The source file is now
-	./File-Rename-1.xx/File-Rename-1.xx.tar.gz
-
-New Solution
-============
+Use Makefile.PL - not Build.PL
 Use gmake
-Use bin/gzip
+Use bin/gzip - with shebang line
 
 	perl Makefile.PL
 	gmake test
+    git status
 	gmake disttest
-	gmake dist COMPRESS='perl -w bin/gzip'
+	gmake dist COMPRESS=bin/gzip
 
 The source file is now
-	./File-Rename-1.xx.tar.gz
+	./File-Rename-x.xx.tar.gz
