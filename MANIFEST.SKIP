@@ -20,5 +20,6 @@
 ^Build\.PL$
 ^t/manifest\.t$
 ^t/pod\b.*\.t$
+^t/shebang\.t$
 ^bin/gzip
 ^bin/unum
