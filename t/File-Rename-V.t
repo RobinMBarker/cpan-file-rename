@@ -24,12 +24,12 @@ die $@ unless $require_ok;
 # test 2
 
 my $buffer;
-close STDOUT;
-open STDOUT, '>', \$buffer or diag $!;
+open my $stdout, '>', \$buffer or diag $!;
+select $stdout;
 main_argv('-V'); 
 
-END{ 
-    close STDOUT or diag $!;
+END{
+    close $stdout or diag $!;
     like( $buffer, qr{
 	\b $script 
 	\s+ using 

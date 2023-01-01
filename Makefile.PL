@@ -16,13 +16,14 @@ my $script = File::Spec->catfile( 'script',
                 $is_win ? 'file-rename' : 'rename' );
 my $unsafe = File::Spec->catfile( 'script',
                                     'unsafe-rename');
+my $source = 'rename';
 
 WriteMakefile(
           NAME          => 'File::Rename',
           VERSION_FROM  => 'lib/File/Rename.pm',
           INSTALLDIRS   => 'site',
           PREREQ_PM     => {
-            'Getopt::Long'  => 0,   # recommend 2.24 for posix_default
+            'Getopt::Long'  => 2.24,# for posix_default
           },
           BUILD_REQUIRES        => $EUMM_REQUIRES,
           CONFIGURE_REQUIRES    => $EUMM_REQUIRES,
@@ -31,9 +32,8 @@ WriteMakefile(
             'Test::More'    => 0,   # for testing(!)
           },
           EXE_FILES     => [ $script, $unsafe ],
-          PL_FILES      => { 'rename.PL' => $script,
-                        # see comment about ExtUtils::MakeMaker above 
-                             'unsafe.PL' => {$unsafe => $script},
+          PL_FILES      => { 'rename.PL' => {$script => $source},
+                             'unsafe.PL' => {$unsafe => $source},
                         },
           ABSTRACT_FROM => 'lib/File/Rename.pm',
                             # retrieve abstract from module
@@ -42,5 +42,5 @@ WriteMakefile(
     
           NORECURS      => 1,
           test          => { RECURSIVE_TEST_FILES => 1 },
-          MIN_PERL_VERSION  => 5.6.0,
+          MIN_PERL_VERSION  => 5.32.0,
 );

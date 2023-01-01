@@ -1,11 +1,11 @@
 package File::Rename::Options;
-
+use v5.32;
 use strict;
-BEGIN { eval { require warnings; warnings->import } }
+use warnings;
 
 use Getopt::Long ();
 
-our $VERSION = 1.99;
+our $VERSION = 2.99;
 our $IMPORTED;
 
 sub import {
@@ -19,8 +19,7 @@ sub import {
       no_ignore_case
     );
     push @config, @_;
-    eval{ Getopt::Long::Configure(@config); 1; }
-        or do { require Carp; Carp::carp($@) };
+    Getopt::Long::Configure(@config); 
 }
 
 sub GetOptions {

@@ -1,13 +1,14 @@
 package File::Rename;
 
+use v5.32;
 use strict;
-BEGIN { eval { require warnings; warnings->import } }
+use warnings;
 
 require Exporter;
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw( rename );
 
-our $VERSION = '2.00';
+our $VERSION = '3.00';
 
 sub import {
     my $pack = shift;
