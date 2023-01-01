@@ -1,3 +1,4 @@
+use v5.32;
 use Test::More;
 BEGIN {
     plan skip_all => 'Need perl v5.16.0: no \N{}'

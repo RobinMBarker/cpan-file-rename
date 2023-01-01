@@ -1,3 +1,4 @@
+use v5.32;
 # not in MANIFEST
 #
 use strict;

@@ -1,3 +1,4 @@
+use v5.32;
 use strict;
 
 use Test::More;
