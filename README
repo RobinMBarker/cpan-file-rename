@@ -1,12 +1,8 @@
-File-Rename version 2.00
+File-Rename version 2.5x
 ========================
 
-**** INCOMPATIBLE CHANGES IN THIS VERSION ****
-
-* rename script requires options to appear before code/files
-* new script 'unsafe-rename' allows options and other arguments
-    to be mixed
-* Build.PL has been removed - it did not build 'unsafe-rename' 
+This version is development towards perl7 compatibility -
+all code runs under C<use v5.32;>
 
 RENAME COMMAND
 
