@@ -5,7 +5,7 @@ use warnings;
 
 use Getopt::Long ();
 
-our $VERSION = 2.99;
+our $VERSION = 2.50;    # v5.32
 our $IMPORTED;
 
 sub import {
