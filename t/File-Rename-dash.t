@@ -1,10 +1,5 @@
 use v5.32;
-use Test::More;
-BEGIN {
-    plan skip_all => 'Need perl v5.16.0: no \N{}'
-        if $] < 5.016;
-}
-plan tests => 3;
+use Test::More tests => 3;
 
 require_ok('Encode');
 require_ok('File::Rename');

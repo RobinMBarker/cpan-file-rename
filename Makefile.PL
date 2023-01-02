@@ -1,3 +1,4 @@
+use v5.32;
 # Based on earlier h2xs output and
 # output from Module::Build::Compat version 0.03
 use strict;
@@ -8,10 +9,8 @@ my $EUMM_REQUIRES = { 'ExtUtils::MakeMaker' => 7.36 };
 # if an output file depends on extra input files beside the 
 # script itself, a hash ref can be used in version 7.36 and above
 
-my $has_os = eval { require Perl::OSType; };
-warn "No Perl::OSType\n" unless ($has_os or $] < 5.014);
-my $is_win = ( $has_os ? Perl::OSType::is_os_type('Windows') 
-                        : $INC{'ExtUtils/MM_Win32.pm'} );
+require Perl::OSType; 
+my $is_win = Perl::OSType::is_os_type('Windows'); 
 my $script = File::Spec->catfile( 'script',
                 $is_win ? 'file-rename' : 'rename' );
 my $unsafe = File::Spec->catfile( 'script',

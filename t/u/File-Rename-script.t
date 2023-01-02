@@ -18,10 +18,8 @@ ok( $require_ok, 'require script - '. $script);
 die $@ unless $require_ok;
 diag $INC{$script};
 
-SKIP: {
-    skip "script may be in blib/bin", 1 if $] < 5.008009; 
-    like( $INC{$script}, qr{/ $script \z}msx, "required $script in \%INC");
-}
+like( $INC{$script}, qr{/ $script \z}msx, "required $script in \%INC");
+
 #########################
 
 # Insert your test code below, the Test::More module is use()ed here so read

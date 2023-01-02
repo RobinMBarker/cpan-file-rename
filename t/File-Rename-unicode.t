@@ -7,12 +7,7 @@ use v5.32;
 
 # change 'tests => 1' to 'tests => last_test_to_print';
 
-use Test::More;
-BEGIN {
-    plan skip_all => "Need perl v5.12.0: no feature unicode_strings" 
-        if $] < 5.012;
-}
-plan tests => 3;
+use Test::More tests => 3;
 
 push @INC, qw(blib/script) if -d 'blib';
 unshift @INC, 't' if -d 't';
