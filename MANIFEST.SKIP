@@ -21,5 +21,6 @@
 ^t/manifest\.t$
 ^t/pod\b.*\.t$
 ^t/shebang\.t$
+^t/VERSION\.t$
 ^bin/gzip
 ^bin/unum

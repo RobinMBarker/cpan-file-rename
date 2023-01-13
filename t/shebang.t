@@ -13,8 +13,8 @@ for my $script (script_name(),
                 unsafe_script_name()) {
     my $file = 'blib/script/'.$script;
     ok( -e $file, "script $file");
-    open IN, $file or die $!;
-    my $line = <IN>;
+    open my $IN, $file or die $!;
+    my $line = <$IN>;
     like($line, 
         qr{\A \# \! (\/ (\S+ \/)* )? perl \b}msx,
         "script $file has shebang!")
