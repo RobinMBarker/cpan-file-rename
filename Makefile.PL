@@ -1,4 +1,4 @@
-use v5.32;
+use v5.16;
 # Based on earlier h2xs output and
 # output from Module::Build::Compat version 0.03
 use strict;
@@ -41,5 +41,5 @@ WriteMakefile(
     
           NORECURS      => 1,
           test          => { RECURSIVE_TEST_FILES => 1 },
-          MIN_PERL_VERSION  => 5.32.0,
+          MIN_PERL_VERSION  => 5.16.0,
 );

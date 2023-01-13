@@ -1,4 +1,4 @@
-use v5.32;
+use strict;
 use warnings;
 use Test::More tests => 11;
 
@@ -8,6 +8,7 @@ my @mods = qw(Options Unicode);
 require_ok $dist;
 my $dist_ver = $dist->VERSION;
 ok( defined $dist_ver, "$dist has version" );
+$dist_ver = eval $dist_ver if $dist_ver =~ m{_};
 cmp_ok( $dist_ver, '>', 2, "$dist version" );
 
 for my $mod (@mods) {

@@ -1,4 +1,5 @@
-use v5.32;
+use strict;
+use warnings;
 use Test::More tests => 3;
 
 require_ok('Encode');

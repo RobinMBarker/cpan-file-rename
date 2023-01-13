@@ -1,12 +1,11 @@
 package File::Rename::Unicode;
 
-use v5.32;
 use strict;
 use warnings;
 
 use Encode qw(encode decode);
 
-our $VERSION = 2.50;    # v5.32
+our $VERSION = 2.16;    # v5.16:
 
 sub code {
     my $code = shift;

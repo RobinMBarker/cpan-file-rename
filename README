@@ -1,8 +1,10 @@
-File-Rename version 2.5x
-========================
+File-Rename version 2.16_x
+==========================
 
 This version is development towards perl7 compatibility -
-all code runs under C<use v5.32;>
+all code run should run under C<use v5.32;> and above.
+There is no explicit C<use v5.xx;> in the code but
+the minimum Perl version is v5.16.
 
 RENAME COMMAND
 

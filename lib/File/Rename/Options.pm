@@ -1,11 +1,10 @@
 package File::Rename::Options;
-use v5.32;
 use strict;
 use warnings;
 
 use Getopt::Long ();
 
-our $VERSION = 2.50;    # v5.32
+our $VERSION = 2.16;    # v5.16
 our $IMPORTED;
 
 sub import {

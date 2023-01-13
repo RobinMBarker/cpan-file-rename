@@ -1,6 +1,5 @@
 package File::Rename;
 
-use v5.32;
 use strict;
 use warnings;
 
@@ -8,7 +7,7 @@ require Exporter;
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw( rename );
 
-our $VERSION = '2.50';  # v5.32
+our $VERSION = '2.16_0';   # v5.16
 
 sub import {
     my $pack = shift;
