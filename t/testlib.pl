@@ -99,6 +99,7 @@ sub test_rename_function {
             $printed =~ s/^/EXPECT: PRINT: /mg; diag($printed);
         }
     }
+
     else {
         $found++ unless $warn or $print;
     }    
@@ -122,9 +123,15 @@ sub options {
 }
     
 sub is_windows {
-    require Perl::OSType; 
-    return Perl::OSType::is_os_type('Windows'); 
+    unless ( $] < 5.014 ) {
+        if ( eval { require Perl::OSType; } ) {
+            return Perl::OSType::is_os_type('Windows');
+        }
+        diag $@;
+    }
+    return ($^O eq q{MSWin32}) 
 } 
+
 
 sub script_name {
     return +(is_windows() ? 'file-rename' : 'rename');
