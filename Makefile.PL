@@ -25,7 +25,7 @@ WriteMakefile(
           VERSION_FROM  => 'lib/File/Rename.pm',
           INSTALLDIRS   => 'site',
           PREREQ_PM     => {
-            'Getopt::Long'  => 2.24,    # for posix_defaut
+            'Getopt::Long'  => 2.24,    # for posix_default
           },
           BUILD_REQUIRES        => $EUMM_REQUIRES,
           CONFIGURE_REQUIRES    => $EUMM_REQUIRES,
