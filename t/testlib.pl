@@ -55,16 +55,16 @@ sub test_rename_files {
     my($sub, $file, $verbose, $warning, $printed) = @_;
     my @file = ref $file ? @$file : $file;
     test_rename_function( 
-    sub { File::Rename::rename_files($sub, $verbose, @file) },
-    $warning, $printed
+        sub { File::Rename::rename_files($sub, $verbose, @file) },
+        $warning, $printed
     );
 }
 
 sub test_rename_list {
     my($sub, $fh, $verbose, $warning, $printed) = @_;
     test_rename_function( 
-    sub { File::Rename::rename_list($sub, $verbose, $fh) },
-    $warning, $printed
+        sub { File::Rename::rename_list($sub, $verbose, $fh) },
+        $warning, $printed
     );
 }
 
@@ -80,14 +80,14 @@ sub test_rename_function {
   }
 
     if( $warning ) {
-    if( $warn ) {
-        if( $warn =~ s/^\Q$warning\E\b.*\n//sm ) { $found ++ }
-    }
+        if( $warn ) {
+            if( $warn =~ s/^\Q$warning\E\b.*\n//sm ) { $found ++ }
+        }
         else { $warn = "(no warning)\n" }
          
-    unless( $found ) {
-        $warning =~ s/^/EXPECT: WARN: /mg; diag($warning);
-    }
+        unless( $found ) {
+            $warning =~ s/^/EXPECT: WARN: /mg; diag($warning);
+        }
     }
     elsif( $printed ) {
         if( $print ) {
