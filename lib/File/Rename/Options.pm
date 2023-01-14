@@ -2,7 +2,7 @@ package File::Rename::Options;
 use strict;
 use warnings;
 
-use Getopt::Long ();
+use Getopt::Long 2.24 ();
 
 our $VERSION = 2.00;
 our $IMPORTED;
