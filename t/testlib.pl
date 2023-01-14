@@ -10,8 +10,8 @@ my $tempdir;
 
 sub tempdir {
     my $d = 'temp' . $$;
-    File::Path::rmtree $d if -d $d;
-    File::Path::mkpath $d;
+    File::Path::rmtree($d) if -d $d;
+    File::Path::mkpath($d);
     return ($tempdir = $d);
 }
 
@@ -33,7 +33,7 @@ sub create {
 sub listdir {
     my $d = shift;
     my $DIR;
-    unless (opendir $DIR, $d) { diag "Can't opendir $d: $!"; return }
+    unless (opendir $DIR, $d) { diag("Can't opendir $d: $!"); return }
     my @read = readdir $DIR;
     closedir $DIR or die $!;
     return (grep {!/^\./} @read);
@@ -42,12 +42,12 @@ sub listdir {
 sub create_file {
     my $file = shift;
     if (open  my $fh, '>', $file) {
-    	$fh->print(@_);
+        $fh->print(@_);
         return 1 if close $fh;
     }
     $file =~ s/\n/\\n/g;
     $file =~ s/\s/\\ /g;
-    diag "Can't create file \"$file\": $!\n";
+    diag("Can't create file \"$file\": $!\n");
     return;
 } 
 
@@ -55,16 +55,16 @@ sub test_rename_files {
     my($sub, $file, $verbose, $warning, $printed) = @_;
     my @file = ref $file ? @$file : $file;
     test_rename_function( 
-	sub { File::Rename::rename_files($sub, $verbose, @file) },
-	$warning, $printed
+    sub { File::Rename::rename_files($sub, $verbose, @file) },
+    $warning, $printed
     );
 }
 
 sub test_rename_list {
     my($sub, $fh, $verbose, $warning, $printed) = @_;
     test_rename_function( 
-	sub { File::Rename::rename_list($sub, $verbose, $fh) },
-	$warning, $printed
+    sub { File::Rename::rename_list($sub, $verbose, $fh) },
+    $warning, $printed
     );
 }
 
@@ -80,33 +80,33 @@ sub test_rename_function {
   }
 
     if( $warning ) {
-	if( $warn ) {
-	    if( $warn =~ s/^\Q$warning\E\b.*\n//sm ) { $found ++ }
-	}
-    	else { $warn = "(no warning)\n" }
-	     
-	unless( $found ) {
-	    $warning =~ s/^/EXPECT: WARN: /mg; diag $warning;
-	}
+    if( $warn ) {
+        if( $warn =~ s/^\Q$warning\E\b.*\n//sm ) { $found ++ }
+    }
+        else { $warn = "(no warning)\n" }
+         
+    unless( $found ) {
+        $warning =~ s/^/EXPECT: WARN: /mg; diag($warning);
+    }
     }
     elsif( $printed ) {
-	if( $print ) {
-	    if( $print =~ s/^\Q$printed\E(\s.*)?\n//sm ) { $found ++ }
-	}
-    	else { $print = "(no output)\n" }
-	     
-	unless( $found ) {
-	    $printed =~ s/^/EXPECT: PRINT: /mg; diag $printed;
-	}
+        if( $print ) {
+            if( $print =~ s/^\Q$printed\E(\s.*)?\n//sm ) { $found ++ }
+        }
+        else { $print = "(no output)\n" }
+         
+        unless( $found ) {
+            $printed =~ s/^/EXPECT: PRINT: /mg; diag($printed);
+        }
     }
     else {
-	$found++ unless $warn or $print;
-    }	
+        $found++ unless $warn or $print;
+    }    
 }
 
 sub diag_rename {
-    if( our $warn ) { $warn =~ s/^/WARN: /mg; diag $warn; }
-    if( our $print ) { $print =~ s/^/PRINT: /mg; diag $print; }
+    if( our $warn ) { $warn =~ s/^/WARN: /mg; diag($warn); }
+    if( our $print ) { $print =~ s/^/PRINT: /mg; diag($print); }
 }
 
 sub options {
@@ -115,20 +115,15 @@ sub options {
     # using either  C<use File::Rename> 
     # or    C<use File::Rename::Options>
     my $opt = 
-	    File::Rename::Options::GetOptions(1);
+        File::Rename::Options::GetOptions(1);
     die "Bad options '@_'" unless $opt;
     die "Not options '@ARGV'" if @ARGV;
     return $opt;
 }
     
 sub is_windows {
-    unless ( $] < 5.014 ) {
-	    if ( eval { require Perl::OSType; } ) { 
-            return Perl::OSType::is_os_type('Windows'); 
-        }
-        diag $@;
-    }
-    return ($^O eq q{MSWin32}) 
+    require Perl::OSType; 
+    return Perl::OSType::is_os_type('Windows'); 
 } 
 
 sub script_name {
