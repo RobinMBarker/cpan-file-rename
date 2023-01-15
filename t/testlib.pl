@@ -42,7 +42,7 @@ sub listdir {
 sub create_file {
     my $file = shift;
     if ( open my $fh, '>', $file ) {
-        $fh->print(@_);
+        print $fh @_;
         return 1 if close $fh;
     }
     $file =~ s/\n/\\n/g;
