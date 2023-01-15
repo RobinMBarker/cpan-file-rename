@@ -33,7 +33,10 @@ sub create {
 sub listdir {
     my $d = shift;
     my $DIR;
-    unless ( opendir $DIR, $d ) { diag("Can't opendir $d: $!"); return }
+    unless ( opendir $DIR, $d ) {
+        diag("Can't opendir $d: $!");
+        return; 
+    }
     my @read = readdir $DIR;
     closedir $DIR or die $!;
     return ( grep { !/^\./ } @read );
@@ -101,7 +104,6 @@ sub test_rename_function {
             diag($printed);
         }
     }
-
     else {
         $found++ unless $warn or $print;
     }
