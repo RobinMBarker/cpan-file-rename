@@ -21,7 +21,7 @@ diag $INC{$script};
 
 SKIP: {
     skip "script may be in blib/bin", 1 if $] < 5.008009; 
-    like( $INC{$script}, qr{/ $script \z}msx, "required $script in \%INC");
+    like( $INC{$script}, qr{(?:\A|/) $script \z}msx, "required $script in \%INC");
 }
 #########################
 

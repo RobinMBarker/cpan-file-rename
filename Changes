@@ -1,7 +1,12 @@
 Revision history for Perl extension File::Rename.
 
-2.00_2  Robin Barker 2023-01-15
+2.00_3  Robin Barker 2023-01-15
     Restore indirect print in t/testlib.pl
+
+    Change regex for $INC values
+
+2.00_2  Robin Barker 2023-01-15
+    Deleted
 
 2.00_1  Robin Barker 2023-01-14
     min perl version 5.6.1 

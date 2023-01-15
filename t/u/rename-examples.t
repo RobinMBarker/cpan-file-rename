@@ -48,7 +48,7 @@ my @examples = grep /\s+$generic\s/, $parser->data;
 # for help writing this test script.
 
 plan tests => 2 + ((@examples * 2) || 1);
-like( $inc_script, qr{/ $script \z}msx,
+like( $inc_script, qr{(?:\A|/) $script \z}msx,
 	"required $script is $inc_script");
 ok( scalar(@examples) > 1,
 	"enough examples in $inc_script" );
