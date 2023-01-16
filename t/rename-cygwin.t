@@ -9,5 +9,5 @@ plan skip_all => "Not cygwin" unless $^O eq 'cygwin';
 plan tests => 3;
 ok( eval { require('rename') }, 'cygwin: script is rename');
 ok( !eval { require('file-rename') }, 'cygwin: script not file-rename');
-like( $INC{'rename'}, qr{(?:\A|/) rename \z}msx, "required script in \%INC");
+like( $INC{'rename'}, qr{/ rename \z}msx, "required script in \%INC");
 
