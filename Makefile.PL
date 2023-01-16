@@ -1,7 +1,6 @@
-require 5.008;
+use 5.008;
 # Based on earlier h2xs output and
 # output from Module::Build::Compat version 0.03
-use 5.006001;
 use strict;
 use warnings;
 use File::Spec;
