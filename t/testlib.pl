@@ -73,7 +73,7 @@ sub test_rename_list {
 
 sub test_rename_function {
     my ( $function, $warning, $printed ) = @_;
-    our ( $found, $ warn ) = ();
+    our ( $found, $warn ) = ();
     our $print = '';
 
     {
