@@ -1,5 +1,14 @@
 Revision history for Perl extension File::Rename.
 
+2.01    Robin Barker 2023-01-17
+    m:in perl version 5.8.0
+
+    use warnings
+
+    use Getopt::Long 2.24
+
+    source/rename source of rename script   
+
 2.00_4  Robin Barker 2023-01-16
     Min perl version 5.8.0
 
