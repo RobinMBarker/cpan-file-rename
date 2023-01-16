@@ -1,3 +1,4 @@
+require 5.008;
 # Based on earlier h2xs output and
 # output from Module::Build::Compat version 0.03
 use 5.006001;
@@ -18,7 +19,7 @@ my $script = File::Spec->catfile( 'script',
                 $is_win ? 'file-rename' : 'rename' );
 my $unsafe = File::Spec->catfile( 'script',
                                     'unsafe-rename');
-my $source = 'rename';
+my $source = File::Spec->catfile( 'source', 'rename');
                                
 WriteMakefile(
           NAME          => 'File::Rename',
@@ -44,5 +45,5 @@ WriteMakefile(
     
           NORECURS      => 1,
           test          => { RECURSIVE_TEST_FILES => 1 },
-          MIN_PERL_VERSION  => 5.006001,
+          MIN_PERL_VERSION  => 5.008,
 );
