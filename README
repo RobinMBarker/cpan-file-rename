@@ -1,7 +1,7 @@
 File-Rename version 2.01
 ========================
 
-This release is a step towards C<use v5.32> or C<use v7> compaitibilty:
+This release is a step towards C<use v5.32> or C<use v7> compatibilty:
 * use warnings
 * avoid indirect syntax
 * avoid bareword handles 
@@ -29,6 +29,7 @@ RECENT CHANGES
 
 In 1.00, File::Rename::Options is a separate module, 
 and is not made visible by C<require File::Rename>. 
+
 
 In 1.30, the File::Rename::Unicode module was added.
 
