@@ -3,6 +3,7 @@
 # Bug #146138 for File-Rename: how to access options hash in rename script? 
 # [rt.cpan.org #146138]
 #
+# with renaming code in the script
 #
 use strict;
 use warnings;
@@ -10,16 +11,13 @@ use File::Rename qw(rename);
 use File::Basename qw(dirname);
 use File::Path qw(make_path);
 
-my $options = File::Rename::Options::GetOptions() or 
+my $options = File::Rename::Options::GetOptions(1) or   # don't read code
     die "Bad options\n";
 @ARGV = map {glob} @ARGV if $^O =~ m{Win}msx;
 
-my $expr = delete $options->{_code} or die "No code\n";
-my $eval = eval qq( sub { $expr } ) or die $@;
-
 my %seen;
 my $code = sub {
-    &$eval;
+    s{^}{my_new_ii  dr/};               # example user code to rename file
     my $dir = dirname($_);    
     if (! -e $dir) {
       if ($options->{no_action}) {
