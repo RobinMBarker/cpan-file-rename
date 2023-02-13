@@ -17,7 +17,7 @@ my $options = File::Rename::Options::GetOptions(1) or   # don't read code
 
 my %seen;
 my $code = sub {
-    s{^}{my_new_ii  dr/};               # example user code to rename file
+    s{^}{my_new_dir/};                  # example user code to rename file
     my $dir = dirname($_);    
     if (! -e $dir) {
       if ($options->{no_action}) {
