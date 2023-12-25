@@ -1,4 +1,4 @@
-use 5.008;
+use 5.032;
 # Based on earlier h2xs output and
 # output from Module::Build::Compat version 0.03
 use strict;
@@ -44,5 +44,5 @@ WriteMakefile(
     
           NORECURS      => 1,
           test          => { RECURSIVE_TEST_FILES => 1 },
-          MIN_PERL_VERSION  => 5.008,
+          MIN_PERL_VERSION  => 5.032,
 );

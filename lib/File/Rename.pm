@@ -1,7 +1,6 @@
 package File::Rename;
 
-use strict;
-use warnings;
+use 5.032;
 
 require Exporter;
 our @ISA = qw(Exporter);
