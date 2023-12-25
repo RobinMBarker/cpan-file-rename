@@ -64,18 +64,6 @@ This module requires these other modules and libraries:
 File::Basename File::Path File::Spec Getopt::Long
 (all included with Perl). 
 
-Unicode support depends on Perl version 5.12.0.
-
-Testing requires File::Temp and Test::More which are
-available with perl 5.6.0.  I have successfully installed
-those modules for perl 5.005_05 and tested this module.
-
-Testing on earlier versions of Perl is now only done
-on CPAN Testers.  The minimum perl version for this 
-distribution is 5.8.0 - the earlist Perl version which  
-is known to work with recent versions of File::Rename 
-is 5.8.8.
-
 UNICODE SUPPORT
 
 File::Rename is built round CORE::rename(), which expects 
