@@ -1,4 +1,3 @@
-require 5.012;  # developer-only test 
 use strict;
 use warnings;
 use Test::More tests => 11;
