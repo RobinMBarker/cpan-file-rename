@@ -18,11 +18,22 @@ my $script = File::Spec->catfile( 'script',
                 $is_win ? 'file-rename' : 'rename' );
 my $unsafe = File::Spec->catfile( 'script',
                                     'unsafe-rename');
-my $source = File::Spec->catfile( 'source', 'rename');
+my $source = File::Spec->catfile( 'source', 'bin', 'rename');
                                
+my @libs = map File::Spec->catfile('lib', 'File', $_),
+            (q(Rename.pm), 
+            (map File::Spec->catfile( 'Rename',$_), 
+                qw(Options.pm Unicode.pm)));
+
+my @srclibs = map File::Spec->catfile('source',$_), @libs;
+my $baselib = $srclibs[0];
+
+my %rename = ( $script => $source );
+@rename{@libs} = @srclibs;
+
 WriteMakefile(
           NAME          => 'File::Rename',
-          VERSION_FROM  => 'lib/File/Rename.pm',
+          VERSION_FROM  => $baselib,
           INSTALLDIRS   => 'site',
           PREREQ_PM     => {
             'Getopt::Long'  => 2.24,    # for posix_default
@@ -34,10 +45,10 @@ WriteMakefile(
             'Test::More'    => 0,   # for testing(!)
           },
           EXE_FILES     => [ $script, $unsafe ],
-          PL_FILES      => { 'rename.PL' => {$script => $source},
-                             'unsafe.PL' => {$unsafe => $source},
+          PL_FILES      => { 'rename.PL' => \%rename, 
+                             'unsafe.PL' => {$unsafe => $script},
                         },
-          ABSTRACT_FROM => 'lib/File/Rename.pm',
+          ABSTRACT_FROM => $baselib,
                             # retrieve abstract from module
           AUTHOR        => 'Robin Barker <RMBarker@cpan.org>',
           LICENSE       => 'perl',

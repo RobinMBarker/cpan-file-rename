@@ -27,10 +27,10 @@ t/u/File-Rename-V.t
 t/u/File-Rename-script.t
 t/u/File-Rename-unicode.t
 t/u/rename-examples.t
-lib/File/Rename.pm
-lib/File/Rename/Options.pm
-lib/File/Rename/Unicode.pm
-source/rename
+source/bin/rename
+source/lib/File/Rename.pm
+source/lib/File/Rename/Options.pm
+source/lib/File/Rename/Unicode.pm
 rename.PL
 unsafe.PL
 examples/rename.pl
