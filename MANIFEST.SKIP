@@ -14,6 +14,7 @@
 ^pm_to_blib$
 ^Kwalitee/
 ^script/
+^File/
 ^File-Rename-\d+\.\d+(_\d+)?/
 ^temp\d+/
 ^PACKAGING$

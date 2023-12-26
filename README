@@ -1,7 +1,7 @@
 File-Rename version 2.02
 ========================
 
-This release is a step towards C<use v5.32> or C<use v7> compatibilty:
+This release is compatible with C<use v5.32>.
 * use warnings
 * avoid indirect syntax
 * avoid bareword handles 
@@ -47,7 +47,10 @@ https://rt.cpan.org/Ticket/Display.html?id=145711
 In 2.00, Build.PL does not build unsafe-rename, and was removed 
 
 In 2.01: the min perl version is 5.8.0, and 
-added source/rename source of rename script   
+added source/rename source of rename script  
+
+In 2.02: the source files are filter to replace C<use 5.032;> 
+on older versions of perl. 
 
 INSTALLATION
 
