@@ -10,7 +10,7 @@ unless( -d( my $dir = dirname $file ) ) { mkpath $dir, 1 }
 if ( $] >= 5.032 ) { copy($from, $file) or die $!; exit; }
 
 open my $IN, '<', $from or die "$0 can't open $from: $!\n";
-open my $OUT, '>'. $file or die "$0 can't open $file: $!\n";
+open my $OUT, '>', $file or die "$0 can't open $file: $!\n";
 select $OUT;
 
 while( <$IN> ) {
