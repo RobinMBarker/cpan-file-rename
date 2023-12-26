@@ -20,10 +20,14 @@ my $unsafe = File::Spec->catfile( 'script',
                                     'unsafe-rename');
 my $source = File::Spec->catfile( 'source', 'bin', 'rename');
                                
-my @libs = map File::Spec->catfile('lib', 'File', $_),
+my @pms = map File::Spec->catfile( 'File', $_), 
             (q(Rename.pm), 
-            (map File::Spec->catfile( 'Rename',$_), 
+            (map File::Spec->catfile( 'Rename', $_), 
                 qw(Options.pm Unicode.pm)));
+
+my @libs = map File::Spec->catfile('lib', $_), @pms;
+my %pm;
+@pm{@libs} = map "\$(INST_LIB)/$_", @pms;
 
 my @srclibs = map File::Spec->catfile('source',$_), @libs;
 my $baselib = $srclibs[0];
@@ -44,6 +48,8 @@ WriteMakefile(
             'File::Temp'    => 0,   # for testing
             'Test::More'    => 0,   # for testing(!)
           },
+          PM    => \%pm,
+          clean => { FILES => join ' ', @libs },
           EXE_FILES     => [ $script, $unsafe ],
           PL_FILES      => { 'rename.PL' => \%rename, 
                              'unsafe.PL' => {$unsafe => $script},
