@@ -1,8 +1,6 @@
 Revision history for Perl extension File::Rename.
 
-2.01_90 Robin Barker 2023-12-26
-    move lib to source/lib
-
+2.01_91 Robin Barker 2023-12-26
     replace C<use 5.032;> on old perl
 
     add evn var FILE_RENAME_TEST to test old perl
