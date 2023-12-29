@@ -1,4 +1,46 @@
-Revision history for Perl extension File::Rename.
+use 5.032;
+
+if( my $file = shift ) {
+    open STDOUT, '>', $file or die $file;
+}
+
+my $block;
+my @block;
+my $comment;
+
+while ( <DATA> ) {
+    if( /\A\#/ ) { 
+        push @block, $block if $block;
+        $comment .= $_;
+        undef $block;
+    }
+    elsif( /\A\S/ ) {
+        push @block, $block if $block;
+        $block = $_;
+    }
+    elsif ( $block ) {
+        $block .= $_;
+    }
+    elsif ( /\S/ ) {
+        die $_."Text before block";
+    }
+}
+push @block, $block if $block;
+
+for (@block) {
+    die $_ unless /\A(\d+\.\d+(_\d+)?)\s/; 
+    $_ = { version => eval $1, text => "$_" }
+}
+unshift @block, {version => 0, text => $comment }
+    if $comment;
+
+for my $v (sort {$a->{version}<=>$b->{version}} @block) {
+    if ($v->{version} > 0) { print "=item " }
+    print $v->{text}
+}
+
+__DATA__
+# Revision history for Perl extension File::Rename.
 
 2.01_91 Robin Barker 2023-12-26
     replace C<use 5.032;> on old perl
@@ -46,7 +88,7 @@ Revision history for Perl extension File::Rename.
     New script unsafe-rename with no_require_order
 
     Removed Build.PL from distribution
-    
+
 1.99_9  Robin Barker 2022-12-28
     Remove Build.PL from distribution
 
@@ -135,16 +177,16 @@ Revision history for Perl extension File::Rename.
 	builds the correct script and passes tests; see
 	http://matrix.cpantesters.org/?dist=File-Rename%201.19_04;os=darwin;reports=1
 
-	1.19_04 Robin Barker 2021-03-20
+1.19_04 Robin Barker 2021-03-20
 	Fix distribution file format
 
-	1.19_03 Robin Barker 2021-03-19
+1.19_03 Robin Barker 2021-03-19
 	Fix META.* for Makefile.PL
 
-	1.19_02 Robin Barker 2021-03-18
+1.19_02 Robin Barker 2021-03-18
 	More robust OSType handling
 
-	1.19_01	Robin Barker 2021-03-17
+1.19_01	Robin Barker 2021-03-17
 	Fix Makefile and tests to find script on darwin
 
 1.13	Robin Barker 2020-06-17
