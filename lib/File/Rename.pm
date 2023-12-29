@@ -6,7 +6,7 @@ require Exporter;
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw( rename );
 
-our $VERSION = '2.01_91';
+our $VERSION = '2.01_99';
 
 sub import {
     my $pack = shift;
@@ -635,7 +635,7 @@ use Getopt::Long 2.24
 
 source/rename source of rename script   
 
-=item 2.01_91 Robin Barker 2023-12-26
+=item 2.01_91 Robin Barker 2023-12-27
 
 replace C<use 5.032;> on old perl
 
