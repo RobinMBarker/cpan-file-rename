@@ -19,6 +19,7 @@
 ^temp\d+/
 ^PACKAGING$
 ^Build\.PL$
+^t/changes\.t$
 ^t/manifest\.t$
 ^t/pod\b.*\.t$
 ^t/shebang\.t$
