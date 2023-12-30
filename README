@@ -27,25 +27,30 @@ existing rename command.
 
 RECENT CHANGES
 
-1.30: the File::Rename::Unicode module was added,
-to provide unicode support.
+1.30: unicode support
 
-1.99: the behaviour of requiring options to appear before code or
-files was reintroduced - this requirement was dropped in version 0.30.
+- added File::Rename::Unicode module 
 
-The 'no_require_order' functionality is regarded as unsafe but is 
-available in the script unsafe-rename.
+1.99: remove 'no_require_order'
+
+The behaviour of requiring options to appear before 
+code or files was reintroduced - this requirement 
+was dropped in version 0.30.
+
+The 'no_require_order' functionality is regarded as
+unsafe but is available in the script unsafe-rename.
 
 2.00: Build.PL was removed from distribution
 
-2.01: the minimum perl version is 5.8.0, and 
-added source/rename source of rename script  
+2.01: minimum perl version is 5.8.0
+
+- added source/rename source of rename script  
 
 2.02: perl-5.032 compatibility
 
-added C<use 5.032> in all source files
+- added C<use 5.032> to all source files
 
-the source files are filtered to replace C<use 5.032;> 
+- source files are filtered to replace C<use 5.032;> 
 on older versions of perl. 
 
 INSTALLATION

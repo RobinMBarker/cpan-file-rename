@@ -1,9 +1,11 @@
 Revision history for Perl extension File::Rename.
 
-2.01_992 2023-12-30 Author:Robin Barker
+2.02    2023-12-30 Author:Robin Barker
     added example of using options in code
 
-    replace C<use 5.032;> on old perl versions
+    add C<use 5.032;> to source files
+
+    replace C<use 5.032;> on older perl versions
 
 2.01    2023-01-17 Author:Robin Barker
     min perl version 5.8.0
